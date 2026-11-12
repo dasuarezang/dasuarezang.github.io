@@ -256,9 +256,9 @@ def check_carousel(browser, base):
     ctx.close()
     expected = [(i + 1) % n for i in range(n + 1)]
     if seq == expected:
-        ok('carrusel infinito: da la vuelta del último al primero (%s)' % seq)
+        ok('anillo de proyectos: da la vuelta del último al primero (%s)' % seq)
     else:
-        err('el carrusel no da la vuelta bien: %s en vez de %s' % (seq, expected))
+        err('el anillo de proyectos no da la vuelta bien: %s en vez de %s' % (seq, expected))
 
 
 def main():
