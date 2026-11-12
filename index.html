@@ -478,13 +478,13 @@
   .proj-card[open] ul{animation:projOpen .7s var(--spring);}
   @keyframes projOpen{from{opacity:0;transform:translateY(-10px);}to{opacity:1;transform:none;}}
   .proj-link{
-    display:flex;align-items:center;gap:10px;margin:0 8px 8px;padding:14px 18px;border-radius:calc(var(--r-core) - 8px);
+    display:flex;align-items:center;justify-content:center;gap:10px;margin:0 8px 8px;padding:14px 18px;border-radius:calc(var(--r-core) - 8px);
     background:rgba(5,7,12,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),inset 0 0 0 1px rgba(255,255,255,.1);
     color:#fff;font-size:.93rem;font-weight:500;text-decoration:none;
     transition:background-color .5s var(--spring);
   }
   .proj-link .ic{font-size:1.15em;}
-  .proj-link .ic-arrow-up-right{margin-left:auto;transition:transform .6s var(--spring);}
+  .proj-link .ic-arrow-up-right{transition:transform .6s var(--spring);}
   .proj-link:hover,.proj-link:focus-visible{background:var(--accent-deep);}
   .proj-link:hover .ic-arrow-up-right,.proj-link:focus-visible .ic-arrow-up-right{transform:translate(2px,-2px);}
   .proj-link:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
@@ -516,9 +516,9 @@
      y el detalle del proyecto que queda al frente se muestra debajo. Sin JavaScript sigue el carrusel de arriba. */
   .car-auto,.proj-pane{display:none;}
   @media screen{
-    .carousel.ring{--cw:300px;--ch:410px;}
+    .carousel.ring{--cw:460px;--ch:259px;}
     .ring .car-track{
-      display:block;height:calc(var(--ch) * 1.3 + 48px);padding:0;margin:0;overflow:visible;
+      display:block;height:calc(var(--ch) * 1.24 + 40px);padding:0;margin:0;overflow:visible;
       scroll-snap-type:none;scroll-behavior:auto;perspective:calc(var(--cw) * 5.6);
       touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none;
     }
@@ -533,15 +533,21 @@
     .ring .proj-card::after{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;background:var(--paper-alt);opacity:var(--fade,0);}
     .ring .proj-card.front{box-shadow:0 0 0 1px var(--accent),var(--ambient);}
     .ring .proj-card > :not(summary){display:none;}
-    .ring .proj-card summary{height:100%;min-height:0;padding:22px;cursor:inherit;}
-    .carousel.ring .proj-card:has(.proj-logo) summary{padding-top:100px;}
+    .ring .proj-card summary{height:100%;min-height:0;padding:18px 20px;cursor:inherit;}
+    .carousel.ring .proj-card:has(.proj-logo) summary{padding-top:18px;}
+    .ring .proj-shade{background:linear-gradient(to top,rgba(5,7,12,.92) 0%,rgba(5,7,12,.55) 30%,rgba(5,7,12,0) 62%);}
+    .ring .proj-card .proj-tags{display:none;}
+    .ring .proj-card .date{margin-bottom:6px;font-size:.6rem;}
     .ring .proj-card summary::after{
-      content:counter(proj,decimal-leading-zero);position:absolute;top:22px;right:22px;
+      content:counter(proj,decimal-leading-zero);position:absolute;top:26px;right:58px;
       font:500 .72rem/1 var(--mono);letter-spacing:.12em;color:rgba(255,255,255,.7);
     }
-    .ring .proj-toggle{display:none;}
-    .ring .proj-logo{width:64px;height:64px;left:22px;top:22px;}
-    .ring .proj-card h3{font-size:1.12rem;}
+    .ring .proj-toggle{top:14px;right:14px;width:36px;height:36px;}
+    .ring .proj-toggle .ic{transition:transform .7s var(--spring);}
+    .ring .proj-card.is-open .proj-toggle{background:var(--accent-deep);}
+    .ring .proj-card.is-open .proj-toggle .ic{transform:rotate(45deg);}
+    .ring .proj-logo{width:44px;height:44px;left:16px;top:14px;border-radius:0;}
+    .ring .proj-card h3{max-width:none;font-size:1.05rem;}
     .ring .car-nav{margin-top:20px;}
     .ring .car-auto{display:flex;}
     .car-auto::before{content:"";display:block;width:10px;height:12px;border-left:3px solid currentColor;border-right:3px solid currentColor;}
@@ -549,8 +555,18 @@
     .car-auto[data-paused="false"] .lbl-play,.car-auto[data-paused="true"] .lbl-pause{display:none;}
     .ring .car-auto{margin-left:6px;}
 
-    .ring .proj-pane{display:block;position:relative;max-width:860px;margin:32px auto 0;padding:clamp(24px,3.6vw,40px);text-align:left;min-height:260px;}
-    .proj-pane.swap{animation:paneIn .55s var(--spring);}
+    .ring .proj-pane{
+      display:grid;grid-template-rows:1fr;position:relative;max-width:860px;margin:32px auto 0;text-align:left;
+      transition:grid-template-rows .7s var(--spring),margin-top .7s var(--spring),opacity .5s var(--spring),visibility 0s;
+    }
+    .ring .proj-pane[data-open="false"]{
+      grid-template-rows:0fr;margin-top:0;opacity:0;visibility:hidden;
+      transition:grid-template-rows .6s var(--spring),margin-top .6s var(--spring),opacity .3s var(--spring),visibility 0s .6s;
+    }
+    .proj-pane > .pp{min-height:0;overflow:hidden;}
+    .proj-pane .pp-in{padding:clamp(24px,3.6vw,40px);}
+    .proj-pane .pp-in.swap{animation:paneIn .55s var(--spring);}
+    @media (prefers-reduced-motion:reduce){.ring .proj-pane,.ring .proj-pane[data-open="false"]{transition:none;}}
     @keyframes paneIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
     .proj-pane .date{display:block;margin-bottom:10px;font:500 .72rem/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent-deep);}
     .proj-pane h3{max-width:36ch;overflow-wrap:anywhere;font-size:clamp(1.3rem,2.6vw,1.8rem);line-height:1.2;font-weight:600;letter-spacing:-.025em;color:var(--ink);}
@@ -564,14 +580,14 @@
     .proj-pane .proj-links .proj-link{background:var(--ink);color:var(--surface);box-shadow:none;}
     .proj-pane .proj-links .proj-link:hover,.proj-pane .proj-links .proj-link:focus-visible{background:var(--accent-deep);color:#fff;}
     @media (max-width:680px){
-      .carousel.ring{--cw:236px;--ch:340px;}
-      .ring .proj-card summary{padding:18px;}
-      .carousel.ring .proj-card:has(.proj-logo) summary{padding-top:84px;}
-      .ring .proj-card summary::after{top:18px;right:18px;}
-      .ring .proj-logo{width:52px;height:52px;left:18px;top:18px;}
-      .ring .proj-card h3{font-size:1rem;}
-      .ring .proj-card .proj-tags{display:none;}
-      .ring .proj-pane{margin-top:24px;min-height:0;}
+      .carousel.ring{--cw:270px;--ch:152px;}
+      .ring .proj-card summary,.carousel.ring .proj-card:has(.proj-logo) summary{padding:12px 14px;}
+      .ring .proj-card summary::after{top:17px;right:46px;font-size:.62rem;}
+      .ring .proj-toggle{top:8px;right:8px;width:30px;height:30px;font-size:.85rem;}
+      .ring .proj-logo{width:34px;height:34px;left:12px;top:10px;}
+      .ring .proj-card h3{font-size:.8rem;line-height:1.25;}
+      .ring .proj-card .date{margin-bottom:4px;font-size:.52rem;letter-spacing:.1em;}
+      .ring .proj-pane{margin-top:24px;}
       .ring .car-nav{gap:10px;}
       .ring .car-dots{gap:10px;}
       .ring .car-auto{margin-left:0;}
@@ -1177,7 +1193,7 @@
   }
   /* Píldoras -> rectángulos de esquinas mínimas */
   .edu-card .period,.proj-card .date,.proj-tags > span{border-radius:4px;}
-  .eyebrow,.tl-quote,.q-link,.proj-link,.skill-group h3 .ic{border-radius:6px;}
+  .eyebrow,.tl-quote,.q-link,.skill-group h3 .ic{border-radius:6px;}
   @media screen and (prefers-color-scheme: dark){
     :root{--tick:rgba(96,165,250,.6);--ambient:0 24px 48px -30px rgba(0,0,0,.7);}
     .sec-tag{color:var(--accent);background:none;box-shadow:none;}
@@ -1293,7 +1309,7 @@
   /* Tecnologías: etiquetas rectas con borde fino, sin relleno */
   .proj-tags > span,.tl-item .r-skills li{border-radius:0;background:none;}
   /* Botones y marcas que eran círculos o píldoras */
-  .cert-go,.cert-logo,.proj-logo,.proj-toggle,.car-btn,.car-dot,.tl-logo,.tl-logo img,.tl-r::before,.q-link,.term-close,.term-chips button{border-radius:0;}
+  .cert-go,.cert-logo,.proj-logo,.proj-link,.proj-toggle,.car-btn,.car-dot,.tl-logo,.tl-logo img,.tl-r::before,.q-link,.term-close,.term-chips button{border-radius:0;}
   .proj-logo.is-app{border-radius:0;background:none;box-shadow:none;}   /* el logo de Kreix va tal cual, con sus esquinas redondeadas */
   .cert-go{background:none;box-shadow:inset 0 0 0 1px rgba(11,16,32,.16);transition:none;}
   .cert-item:hover .cert-go,.cert-item:focus-visible .cert-go{transform:none;color:#fff;background:var(--accent-deep);box-shadow:inset 0 0 0 1px var(--accent-deep);}
@@ -1969,6 +1985,15 @@
     pane.setAttribute('role', 'region');
     pane.setAttribute('aria-labelledby', 'projPaneTitle');
     root.append(pane);
+    const box = document.createElement('div');
+    box.className = 'pp';
+    const inner = document.createElement('div');
+    inner.className = 'pp-in';
+    box.append(inner);
+    pane.append(box);
+    pane.dataset.open = 'false';
+    pane.id = 'projPane';
+    let open = false;
 
     let angle = 0, target = null, front = -1, shown = -1, raf = 0, last = 0, radius = 0;
     let dragging = false, moved = false, hovering = false, visible = true, autoOn = !reduce.matches;
@@ -1976,7 +2001,7 @@
 
     function layout() {
       const w = cards[0].offsetWidth;
-      radius = Math.max(w * 1.25, (w * 0.54) / Math.tan(Math.PI / n));
+      radius = Math.max(w * 0.98, (w * 0.54) / Math.tan(Math.PI / n));
       cards.forEach((c, i) => { c.style.transform = 'rotateY(' + i * step + 'deg) translateZ(' + radius + 'px)'; });
     }
 
@@ -1991,16 +2016,16 @@
       };
       const title = copy(c.querySelector('h3'));
       title.id = 'projPaneTitle';
-      pane.replaceChildren(copy(c.querySelector('.date')), title, copy(c.querySelector('.proj-tags')), copy(c.querySelector('ul')));
+      inner.replaceChildren(copy(c.querySelector('.date')), title, copy(c.querySelector('.proj-tags')), copy(c.querySelector('ul')));
       const links = [...c.querySelectorAll('.proj-link')];
       if (links.length) {
-        const box = document.createElement('div');
-        box.className = 'proj-links';
-        box.append(...links.map(copy));
-        pane.append(box);
+        const row = document.createElement('div');
+        row.className = 'proj-links';
+        row.append(...links.map(copy));
+        inner.append(row);
       }
-      pane.classList.remove('swap');
-      if (animate && !reduce.matches) { void pane.offsetWidth; pane.classList.add('swap'); }
+      inner.classList.remove('swap');
+      if (animate && open && !reduce.matches) { void inner.offsetWidth; inner.classList.add('swap'); }
     }
 
     function render() {
@@ -2015,7 +2040,21 @@
         front = best;
         cards.forEach((c, i) => c.classList.toggle('front', i === best));
         dots.forEach((d, i) => d.setAttribute('aria-current', String(i === best)));
+        syncOpen();
       }
+    }
+    // El + de la tarjeta del frente refleja si el detalle está desplegado
+    function syncOpen() {
+      cards.forEach((c, i) => {
+        const on = open && i === front;
+        c.classList.toggle('is-open', on);
+        c.querySelector('summary').setAttribute('aria-expanded', String(on));
+      });
+    }
+    function setOpen(v) {
+      open = v;
+      pane.dataset.open = String(v);
+      syncOpen();
     }
 
     function tick(t) {
@@ -2062,13 +2101,15 @@
     autoBtn.addEventListener('click', () => setAuto(!autoOn));
     autoBtn.dataset.paused = String(!autoOn);
 
-    // Clic en una tarjeta: la lleva al frente (sin desplegarla: el detalle va debajo del anillo)
+    // Clic en una tarjeta
     track.addEventListener('click', e => {
       const s = e.target.closest('summary');
       if (!s) return;
       e.preventDefault();
       if (moved) { moved = false; return; }
-      goIndex(cards.indexOf(s.parentElement));
+      const i = cards.indexOf(s.parentElement);
+      // La tarjeta del frente despliega (o pliega) el detalle; cualquier otra gira hasta el frente
+      if (i === ((base() % n) + n) % n) { touched(); setOpen(!open); } else goIndex(i);
     }, true);
     track.addEventListener('focusin', e => {
       const c = e.target.closest('.proj-card');
