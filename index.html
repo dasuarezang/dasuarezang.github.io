@@ -514,13 +514,15 @@
 
   /* PROJECTS en anillo 3D: con JavaScript las tarjetas giran en un círculo (se arrastra, o con flechas, puntos y teclado)
      y el detalle del proyecto que queda al frente se muestra debajo. Sin JavaScript sigue el carrusel de arriba. */
-  .car-auto,.proj-pane{display:none;}
+  .proj-pane{display:none;}
   @media screen{
     .carousel.ring{--cw:460px;--ch:259px;}
+    #proyectos{overflow-x:clip;}
+    @supports not (overflow:clip){#proyectos{overflow-x:hidden;}}   /* las tarjetas 3D no deben ensanchar la página (en el móvil agrandaba el viewport y la web quedaba descentrada) */
     .ring .car-track{
       display:block;height:calc(var(--ch) * 1.24 + 40px);padding:0;margin:0;overflow:visible;
       scroll-snap-type:none;scroll-behavior:auto;perspective:calc(var(--cw) * 5.6);
-      touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none;
+      touch-action:pan-y;overscroll-behavior-x:none;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;
     }
     .ring .car-track.drag{cursor:grabbing;}
     .car-ring{position:absolute;inset:0;transform-style:preserve-3d;counter-reset:proj;}
@@ -533,6 +535,7 @@
     .ring .proj-card::after{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;background:var(--paper-alt);opacity:var(--fade,0);}
     .ring .proj-card.front{box-shadow:0 0 0 1px var(--accent),var(--ambient);}
     .ring .proj-card > :not(summary){display:none;}
+    .ring .proj-bg,.ring .proj-logo{pointer-events:none;-webkit-user-drag:none;}
     .ring .proj-card summary{height:100%;min-height:0;padding:18px 20px;cursor:inherit;}
     .carousel.ring .proj-card:has(.proj-logo) summary{padding-top:18px;}
     .ring .proj-shade{background:linear-gradient(to top,rgba(5,7,12,.92) 0%,rgba(5,7,12,.55) 30%,rgba(5,7,12,0) 62%);}
@@ -549,11 +552,6 @@
     .ring .proj-logo{width:44px;height:44px;left:16px;top:14px;border-radius:0;}
     .ring .proj-card h3{max-width:none;font-size:1.05rem;}
     .ring .car-nav{margin-top:20px;}
-    .ring .car-auto{display:flex;}
-    .car-auto::before{content:"";display:block;width:10px;height:12px;border-left:3px solid currentColor;border-right:3px solid currentColor;}
-    .car-auto[data-paused="true"]::before{width:0;height:0;border-left:10px solid currentColor;border-right:0;border-top:6px solid transparent;border-bottom:6px solid transparent;}
-    .car-auto[data-paused="false"] .lbl-play,.car-auto[data-paused="true"] .lbl-pause{display:none;}
-    .ring .car-auto{margin-left:6px;}
 
     .ring .proj-pane{
       display:grid;grid-template-rows:1fr;position:relative;max-width:860px;margin:32px auto 0;text-align:left;
@@ -575,7 +573,7 @@
     .proj-pane ul{margin:22px 0 0;padding:0 0 0 1.2rem;list-style:square;color:var(--muted);font-size:.97rem;line-height:1.65;}
     .proj-pane li{margin-bottom:10px;}
     .proj-pane li::marker{color:var(--accent);}
-    .proj-pane .proj-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;}
+    .proj-pane .proj-links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:28px;padding-top:24px;border-top:1px solid var(--hair);}
     .proj-pane .proj-links .proj-link{margin:0;padding:12px 16px;}
     .proj-pane .proj-links .proj-link{background:var(--ink);color:var(--surface);box-shadow:none;}
     .proj-pane .proj-links .proj-link:hover,.proj-pane .proj-links .proj-link:focus-visible{background:var(--accent-deep);color:#fff;}
@@ -588,9 +586,9 @@
       .ring .proj-card h3{font-size:.8rem;line-height:1.25;}
       .ring .proj-card .date{margin-bottom:4px;font-size:.52rem;letter-spacing:.1em;}
       .ring .proj-pane{margin-top:24px;}
+      .proj-pane .proj-links .proj-link{flex:1 1 100%;}
       .ring .car-nav{gap:10px;}
       .ring .car-dots{gap:10px;}
-      .ring .car-auto{margin-left:0;}
     }
     @media screen and (prefers-color-scheme: dark){
       .proj-pane .date{color:var(--accent);}
@@ -1382,7 +1380,7 @@
     .car-track{display:grid !important;grid-template-columns:1fr 1fr;gap:10px;overflow:visible;padding:0;margin:0;scroll-snap-type:none;}
     .car-ring{display:contents !important;}
     .proj-card{position:static !important;transform:none !important;opacity:1 !important;width:auto !important;height:auto !important;margin:0 !important;}
-    .proj-pane,.car-auto{display:none !important;}
+    .proj-pane{display:none !important;}
     .proj-card{background:#fff;color:#0f172a;border:1px solid #e2e8f0;border-radius:12px;overflow:visible;}
     .proj-card summary{min-height:0;padding:12px 14px 2px;display:block;}
     .proj-card:has(.proj-logo) summary{padding-top:12px;}
@@ -1780,7 +1778,6 @@
         <button class="car-btn" type="button" data-dir="-1"><i class="ic ic-caret-left"></i><span class="sr"><span class="t-es">Proyecto anterior</span><span class="t-en" lang="en">Previous project</span><span class="t-ca" lang="ca">Projecte anterior</span></span></button>
         <div class="car-dots"><button class="car-dot" type="button" data-i="0"><span class="sr">1</span></button><button class="car-dot" type="button" data-i="1"><span class="sr">2</span></button><button class="car-dot" type="button" data-i="2"><span class="sr">3</span></button><button class="car-dot" type="button" data-i="3"><span class="sr">4</span></button><button class="car-dot" type="button" data-i="4"><span class="sr">5</span></button><button class="car-dot" type="button" data-i="5"><span class="sr">6</span></button></div>
         <button class="car-btn" type="button" data-dir="1"><i class="ic ic-caret-right"></i><span class="sr"><span class="t-es">Proyecto siguiente</span><span class="t-en" lang="en">Next project</span><span class="t-ca" lang="ca">Projecte següent</span></span></button>
-        <button class="car-btn car-auto" type="button" data-paused="false"><span class="sr"><span class="lbl-pause"><span class="t-es">Pausar la rotación</span><span class="t-en" lang="en">Pause rotation</span><span class="t-ca" lang="ca">Pausa la rotació</span></span><span class="lbl-play"><span class="t-es">Reanudar la rotación</span><span class="t-en" lang="en">Resume rotation</span><span class="t-ca" lang="ca">Reprèn la rotació</span></span></span></button>
       </div>
     </div>
   </div>
@@ -1971,9 +1968,9 @@
     const dots = [...document.querySelectorAll('.car-dot')];
     const prev = document.querySelector('.car-btn[data-dir="-1"]');
     const next = document.querySelector('.car-btn[data-dir="1"]');
-    const autoBtn = document.querySelector('.car-auto');
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
     const step = 360 / n;
+    const SPEED = 6;   // grados por segundo: una vuelta por minuto, lo bastante lento para no marear
 
     const ring = document.createElement('div');
     ring.className = 'car-ring';
@@ -1996,7 +1993,7 @@
     let open = false;
 
     let angle = 0, target = null, front = -1, shown = -1, raf = 0, last = 0, radius = 0;
-    let dragging = false, moved = false, hovering = false, visible = true, autoOn = !reduce.matches;
+    let dragging = false, moved = false, hovering = false, visible = true, paused = reduce.matches, idleTimer = 0, lastW = window.innerWidth;
     let sx = 0, sa = 0, pid = null, samples = [], wheelTimer = 0;
 
     function layout() {
@@ -2053,6 +2050,7 @@
     }
     function setOpen(v) {
       open = v;
+      if (v) pauseAuto(0);
       pane.dataset.open = String(v);
       syncOpen();
     }
@@ -2067,8 +2065,8 @@
           const d = target - angle;
           if (reduce.matches || Math.abs(d) < 0.04) { angle = target; target = null; }
           else { angle += d * (1 - Math.exp(-dt / 140)); moving = true; }
-        } else if (autoOn && !hovering && visible && !document.hidden && !reduce.matches) {
-          angle -= 1.5 * dt / 1000;
+        } else if (!paused && !hovering && visible && !document.hidden && !reduce.matches) {
+          angle -= SPEED * dt / 1000;
           moving = true;
         }
       }
@@ -2078,14 +2076,23 @@
     }
     const kick = () => { if (!raf) { last = 0; raf = requestAnimationFrame(tick); } };
 
-    function setAuto(on) {
-      autoOn = on;
-      autoBtn.dataset.paused = String(!on);
-      if (on) kick();
+    // El anillo gira solo todo el rato. Cualquier gesto del visitante lo detiene: con el detalle abierto se queda quieto
+    // hasta que se cierra; si no, se reanuda tras unos segundos sin tocarlo
+    function pauseAuto(resumeMs) {
+      paused = true;
+      clearTimeout(idleTimer);
+      if (resumeMs) idleTimer = setTimeout(resumeAuto, resumeMs);
     }
-    // Cualquier gesto del visitante detiene el giro automático y avisa a los lectores de pantalla de los cambios
+    function resumeAuto() {
+      clearTimeout(idleTimer);
+      if (reduce.matches || open) return;
+      if (dragging || pid !== null) { idleTimer = setTimeout(resumeAuto, 1500); return; }
+      paused = false;
+      kick();
+    }
+    // Y avisa a los lectores de pantalla de los cambios de proyecto
     function touched() {
-      if (autoOn) setAuto(false);
+      pauseAuto(open ? 0 : 7000);
       pane.setAttribute('aria-live', 'polite');
     }
     const base = () => Math.round(-(target !== null ? target : angle) / step);
@@ -2098,8 +2105,6 @@
     prev.addEventListener('click', () => stepTo(base() - 1));
     next.addEventListener('click', () => stepTo(base() + 1));
     dots.forEach((d, i) => d.addEventListener('click', () => goIndex(i)));
-    autoBtn.addEventListener('click', () => setAuto(!autoOn));
-    autoBtn.dataset.paused = String(!autoOn);
 
     // Clic en una tarjeta
     track.addEventListener('click', e => {
@@ -2109,7 +2114,9 @@
       if (moved) { moved = false; return; }
       const i = cards.indexOf(s.parentElement);
       // La tarjeta del frente despliega (o pliega) el detalle; cualquier otra gira hasta el frente
-      if (i === ((base() % n) + n) % n) { touched(); setOpen(!open); } else goIndex(i);
+      // Un clic en un proyecto lo lleva al frente, detiene el giro y abre su detalle; otro clic en él lo cierra y el anillo sigue girando
+      if (open && i === ((base() % n) + n) % n) { setOpen(false); goIndex(i); pauseAuto(1200); }
+      else { setOpen(true); goIndex(i); }
     }, true);
     track.addEventListener('focusin', e => {
       const c = e.target.closest('.proj-card');
@@ -2145,6 +2152,7 @@
       if (!dragging) return;
       dragging = false;
       track.classList.remove('drag');
+      pauseAuto(open ? 0 : 7000);
       const a = samples[0], b = samples[samples.length - 1];
       const v = b[0] > a[0] && b[0] - a[0] < 120 ? (b[1] - a[1]) / (b[0] - a[0]) : 0;
       const k0 = Math.round(angle / step);
@@ -2153,6 +2161,7 @@
     }
     track.addEventListener('pointerup', release);
     track.addEventListener('pointercancel', release);
+    track.addEventListener('lostpointercapture', release);
     // Trackpad: el deslizamiento horizontal también gira el anillo
     track.addEventListener('wheel', e => {
       if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
@@ -2165,13 +2174,19 @@
       kick();
     }, { passive: false });
 
-    root.addEventListener('mouseenter', () => { hovering = true; });
-    root.addEventListener('mouseleave', () => { hovering = false; kick(); });
+    // Con ratón, el anillo se frena mientras se pasa por encima (para poder pulsar una tarjeta); con el dedo no hay "encima"
+    root.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hovering = true; });
+    root.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { hovering = false; kick(); } });
     document.addEventListener('visibilitychange', kick);
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) kick(); }).observe(track);
     }
-    window.addEventListener('resize', () => requestAnimationFrame(() => { layout(); render(); }));
+    window.addEventListener('resize', () => requestAnimationFrame(() => {
+      if (window.innerWidth === lastW) return;
+      lastW = window.innerWidth;
+      layout();
+      render();
+    }));
 
     layout();
     render();
