@@ -2389,8 +2389,14 @@
     const items = [...tl.querySelectorAll('.tl-item')];
     const logos = items.map(it => it.querySelector('.tl-logo'));
     if (!logos.length || logos.some(l => !l)) return;
-    let native = false, geo = null, queued = false;
+    let native = false, geo = null, queued = false, lh = window.innerHeight;
+    // Alto GRANDE del viewport (barra del navegador oculta), el mismo que usa el CSS ligado al scroll (vh): window.innerHeight
+    // cambia al mostrarse u ocultarse la barra de URL del móvil y haría que los saltos se encendieran en otro punto que la línea
+    const probe = document.createElement('div');
+    probe.style.cssText = 'position:fixed;left:0;top:0;width:0;height:100vh;visibility:hidden;pointer-events:none';
+    document.body.append(probe);
     function measure() {
+      lh = Math.max(probe.offsetHeight, window.innerHeight);
       native = !!(window.CSS && CSS.supports && CSS.supports('animation-timeline: view()')) && getComputedStyle(fill).animationName !== 'none';
       // offset*: posiciones de maquetación, sin las transformaciones de la animación de aparición de las tarjetas
       geo = {
@@ -2403,7 +2409,7 @@
       queued = false;
       if (!geo) return;
       const top = tl.getBoundingClientRect().top;
-      const trigger = window.innerHeight * 0.62;
+      const trigger = lh * 0.62;
       if (!native) {
         const start = top + geo.start, end = top + geo.end;
         const p = Math.min(1, Math.max(0, (trigger - start) / Math.max(1, end - start)));
@@ -2425,6 +2431,8 @@
     }
     if ('ResizeObserver' in window) new ResizeObserver(() => requestAnimationFrame(measure)).observe(tl);
     else { window.addEventListener('resize', () => requestAnimationFrame(measure)); requestAnimationFrame(measure); }
+    let tlW = window.innerWidth;
+    window.addEventListener('resize', () => { if (window.innerWidth !== tlW) { tlW = window.innerWidth; requestAnimationFrame(measure); } });
   })();
 
   // Terminal escondida: responde con el propio contenido del CV, en el idioma activo
