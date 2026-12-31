@@ -28,7 +28,7 @@ from playwright.sync_api import sync_playwright
 from _site import ROOT, serve
 from build_pdfs import LANGS, MAX_PAGES, build, pages_and_text
 
-OTHER_SITES = ('https://dasuarezang.github.io/kreix-web/',)   # GitHub Pages de otros repositorios
+OTHER_SITES = ('https://dasuarezang.github.io/kreix-web/', 'https://dasuarezang.github.io/fce-practice/')   # GitHub Pages de otros repositorios
 
 PAGES = ['index.html', '404.html', 'recomendaciones/real-madrid-official-store/index.html']
 errors, warnings = [], []
