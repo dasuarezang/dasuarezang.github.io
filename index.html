@@ -201,26 +201,12 @@
     background:
       linear-gradient(180deg,transparent calc(100% - 120px),color-mix(in srgb,var(--paper) 45%,transparent) calc(100% - 50px),var(--paper)),
       url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 2.2 -1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='.07'/%3E%3C/svg%3E"),
-      transparent;
-  }
-  /* Capas con parallax: el fondo se desplaza menos que el contenido al hacer scroll (--py lo escribe el script) */
-  .hero-glow{
-    position:absolute;inset:-30% 0;z-index:-3;pointer-events:none;
-    background:
-      radial-gradient(42% 40% at 82% 50%,rgba(37,99,235,.38),transparent 70%),
-      radial-gradient(38% 33% at 6% 79%,rgba(96,165,250,.16),transparent 70%),
-      radial-gradient(30% 22% at 52% 28%,rgba(16,185,129,.10),transparent 70%);
-    translate:0 calc(var(--py,0) * .55px);
-  }
-  .hero-rings{
-    position:absolute;z-index:-2;pointer-events:none;right:-6%;top:6%;width:min(78vw,820px);aspect-ratio:1;border-radius:50%;
-    background:repeating-radial-gradient(circle at 50% 50%,transparent 0 54px,rgba(96,165,250,.22) 54px 55px);
-    -webkit-mask-image:radial-gradient(circle,#000 22%,transparent 68%);mask-image:radial-gradient(circle,#000 22%,transparent 68%);
-    translate:0 calc(var(--py,0) * .42px);
+      radial-gradient(42% 55% at 82% 38%,rgba(37,99,235,.38),transparent 70%),
+      radial-gradient(38% 45% at 6% 92%,rgba(96,165,250,.16),transparent 70%),
+      radial-gradient(30% 30% at 52% -4%,rgba(16,185,129,.10),transparent 70%);
   }
   .hero::after{
-    content:"";position:absolute;inset:-30% 0;z-index:-1;pointer-events:none;
-    translate:0 calc(var(--py,0) * .38px);
+    content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
     background-image:radial-gradient(rgba(255,255,255,.09) 1px,transparent 1.3px);background-size:28px 28px;
     -webkit-mask-image:radial-gradient(70% 60% at 30% 50%,#000,transparent);mask-image:radial-gradient(70% 60% at 30% 50%,#000,transparent);
   }
@@ -279,7 +265,6 @@
     -webkit-mask-composite:source-in;
     mask-image:linear-gradient(180deg,#000 58%,transparent 88%),linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);
     mask-composite:intersect;
-    translate:0 calc(var(--py,0) * .14px);
   }
 
   /* LOAD-IN ANIMATION */
@@ -311,26 +296,6 @@
   section:not(.hero) + section:not(.hero){
     background-image:linear-gradient(180deg,var(--prev) 0,color-mix(in srgb,var(--prev) 72%,transparent) 60px,color-mix(in srgb,var(--prev) 38%,transparent) 130px,color-mix(in srgb,var(--prev) 12%,transparent) 195px,transparent 240px);
   }
-
-  /* Parallax en las secciones: capas decorativas (las crea el script) que se mueven a distinta velocidad que las tarjetas.
-     --sy = distancia del centro de la sección al centro de la pantalla; negativo = más lejos (más lento), positivo = más cerca */
-  @media screen{section:not(.hero){position:relative;isolation:isolate;}}
-  .sec-deco{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:clip;
-    -webkit-mask-image:linear-gradient(180deg,transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(180deg,transparent,#000 18%,#000 82%,transparent);}
-  .sec-deco > i{position:absolute;display:block;}
-  .sd-glow{width:clamp(320px,46vw,640px);aspect-ratio:1;top:6%;border-radius:50%;
-    background:radial-gradient(circle,rgba(37,99,235,.16),transparent 68%);translate:0 calc(var(--sy,0) * -.32px);}
-  .sd-ring{width:clamp(260px,34vw,460px);aspect-ratio:1;top:46%;border-radius:50%;
-    background:repeating-radial-gradient(circle at 50% 50%,transparent 0 30px,rgba(37,99,235,.2) 30px 31px);
-    -webkit-mask-image:radial-gradient(circle,#000 25%,transparent 70%);mask-image:radial-gradient(circle,#000 25%,transparent 70%);
-    translate:0 calc(var(--sy,0) * -.5px);}
-  .sd-dots{width:clamp(150px,18vw,260px);aspect-ratio:1;top:18%;
-    background-image:radial-gradient(rgba(37,99,235,.42) 1.4px,transparent 1.9px);background-size:22px 22px;
-    -webkit-mask-image:radial-gradient(circle,#000 30%,transparent 72%);mask-image:radial-gradient(circle,#000 30%,transparent 72%);
-    translate:0 calc(var(--sy,0) * .16px);}
-  .sd-r .sd-glow{right:-14%;} .sd-r .sd-ring{right:-9%;} .sd-r .sd-dots{right:6%;}
-  .sd-l .sd-glow{left:-14%;}  .sd-l .sd-ring{left:-9%;}  .sd-l .sd-dots{left:6%;}
-  @media (max-width:700px){.sd-dots{display:none;}}
   .section-head{display:flex;flex-direction:column;align-items:center;text-align:center;gap:20px;margin:0 0 clamp(36px,4vw,52px);}
   .sec-tag{
     display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;
@@ -1011,7 +976,7 @@
   }
 
   /* ===== Red de la portada: el recorrido de los datos de VitalLink, detrás de la foto ===== */
-  .hero-net{position:absolute;z-index:0;pointer-events:none;overflow:visible;opacity:0;--net-scale:1.7;--net-shift:-.12;translate:0 calc(var(--py,0) * .34px);}
+  .hero-net{position:absolute;z-index:0;pointer-events:none;overflow:visible;opacity:0;--net-scale:1.7;--net-shift:-.12;}
   .hero-net.ready{animation:netIn 1.8s var(--out) .5s forwards;}
   @keyframes netIn{from{opacity:0;}to{opacity:1;}}
   html:not(.js) .hero-net{display:none;}
@@ -1021,7 +986,7 @@
   .net-proto{font:500 13px var(--mono);letter-spacing:.12em;text-transform:uppercase;fill:rgba(96,165,250,.62);}
   .net-label.l-short{display:none;}
   /* Capa animada encima de las líneas (y debajo de la foto): solo transform y opacity, que van por la GPU */
-  .net-fx{position:absolute;z-index:0;pointer-events:none;opacity:0;translate:0 calc(var(--py,0) * .34px);}
+  .net-fx{position:absolute;z-index:0;pointer-events:none;opacity:0;}
   .net-fx.ready{animation:netIn 1.8s var(--out) .5s forwards;}
   html:not(.js) .net-fx{display:none;}
   .net-fx-in{position:absolute;left:0;top:0;width:1000px;height:1000px;transform-origin:0 0;}
@@ -1366,8 +1331,6 @@
     html{font-size:12.5px;scroll-behavior:auto;}
     *{animation:none !important;transition:none !important;box-shadow:none !important;filter:none !important;}
     body{background:#fff;color:#0f172a;}
-    .hero-glow,.hero-rings,.sec-deco{display:none;}
-    .hero-net,.net-fx,.profile-img,.hero::after{translate:none;}
     header.nav,.skip-link,.state,footer,.toast,.to-top,.hero-net,.net-fx,.tl-hop,.term,.term-hint,.tl-fill,.car-nav,.proj-toggle,.proj-logo,.proj-bg,.proj-shade,.typing .cursor,
     .cert-go,.sec-tag,.hero::before,.hero::after{display:none !important;}
     .js .reveal{opacity:1 !important;transform:none !important;}
@@ -1561,8 +1524,6 @@
 
 <main id="main" tabindex="-1">
 <section class="hero" id="top">
-  <div class="hero-glow" aria-hidden="true"></div>
-  <div class="hero-rings" aria-hidden="true"></div>
   <!-- Red de la portada: el recorrido real de los datos en VitalLink (sensores → … → web) -->
   <svg class="hero-net" viewBox="0 0 1000 1000" aria-hidden="true" focusable="false">
     <path class="net-link" d="M150 860 L175 600 L250 360 L420 200 L620 215 L790 390 L840 640"/>
@@ -2433,61 +2394,6 @@
     if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { visible = e.isIntersecting; sync(); }).observe(hero);
     if (reduce.addEventListener) reduce.addEventListener('change', sync);
     sync();
-  })();
-
-  // Parallax de la portada: el fondo, la red y la foto se desplazan a distinta velocidad que el texto.
-  // Solo escribe una variable (--py) y solo mientras la portada se ve; con "reducir movimiento" no hace nada.
-  (function () {
-    const hero = document.getElementById('top');
-    if (!hero) return;
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let visible = true, queued = false, last = -1;
-    function draw() {
-      queued = false;
-      const y = reduce.matches ? 0 : Math.min(Math.max(window.scrollY, 0), hero.offsetHeight);
-      if (y !== last) { last = y; hero.style.setProperty('--py', y); }
-    }
-    function onScroll() { if (visible && !queued) { queued = true; requestAnimationFrame(draw); } }
-    window.addEventListener('scroll', onScroll, { passive: true });
-    if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) onScroll(); }).observe(hero);
-    if (reduce.addEventListener) reduce.addEventListener('change', draw);
-    draw();
-  })();
-
-  // Parallax de las secciones: crea las capas decorativas y escribe en cada una --sy (solo de las que se ven).
-  // Con "reducir movimiento" las capas quedan quietas.
-  (function () {
-    const secs = [...document.querySelectorAll('section:not(.hero)')];
-    if (!secs.length) return;
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const vis = new Set();
-    let queued = false;
-    secs.forEach((sec, i) => {
-      const d = document.createElement('div');
-      d.className = 'sec-deco ' + (i % 2 ? 'sd-l' : 'sd-r');
-      d.setAttribute('aria-hidden', 'true');
-      d.innerHTML = '<i class="sd-glow"></i><i class="sd-ring"></i><i class="sd-dots"></i>';
-      sec.prepend(d);
-      sec._deco = d;
-    });
-    function draw() {
-      queued = false;
-      const vh = window.innerHeight;
-      vis.forEach(sec => {
-        const r = sec.getBoundingClientRect();
-        sec._deco.style.setProperty('--sy', reduce.matches ? 0 : Math.round(r.top + r.height / 2 - vh / 2));
-      });
-    }
-    function onScroll() { if (!queued && vis.size) { queued = true; requestAnimationFrame(draw); } }
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    if ('IntersectionObserver' in window) {
-      const io = new IntersectionObserver(es => {
-        es.forEach(e => { if (e.isIntersecting) vis.add(e.target); else vis.delete(e.target); });
-        onScroll();
-      }, { rootMargin: '25% 0px' });
-      secs.forEach(sec => io.observe(sec));
-    }
   })();
 
   // Experiencia como un traceroute: la línea se rellena con el scroll y cada salto se enciende al alcanzarlo.
