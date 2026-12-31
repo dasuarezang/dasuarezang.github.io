@@ -1496,6 +1496,19 @@
     .js .reveal{opacity:1;transform:none;filter:none;}
     .tw .tw1{width:auto;}
   }
+  /* Tema oscuro: algo mas de contraste en imagenes y detalles, sin aclarar el fondo */
+  @media screen and (prefers-color-scheme: dark){
+    :root{--surface:#161e2e;--line:rgba(255,255,255,.13);}
+    section:not(.hero)::before{background-image:linear-gradient(rgba(96,165,250,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(96,165,250,.09) 1px,transparent 1px);}
+    .ring .proj-shade{background:linear-gradient(to top,rgba(5,7,12,.95) 0%,rgba(5,7,12,.82) 30%,rgba(5,7,12,.5) 40%,rgba(5,7,12,0) 50%);}
+    .ring .proj-card::after{opacity:calc(var(--fade,0) * .35);}
+    .ring .proj-bg{filter:saturate(1.12);}
+  }
+  @media screen{
+    .net-link{stroke:rgba(96,165,250,.55);}
+    .net-label{fill:rgba(226,232,240,.75);}
+    .net-proto{fill:rgba(147,197,253,.9);font-size:15px;}
+  }
 </style>
 </head>
 <body>
