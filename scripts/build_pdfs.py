@@ -20,7 +20,7 @@ LANGS = {'es': 'es-ES', 'en': 'en-US', 'ca': 'ca-ES'}
 MAX_PAGES = 2
 
 # Quita las transparencias del PDF, que algunos visores (móvil, vista previa del correo) pintan como recuadros
-# negros: los iconos pasan de máscara CSS a imagen SVG ya coloreada y la foto se aplana sobre blanco en JPEG.
+# negros: los iconos pasan de máscara CSS a imagen SVG ya coloreada y la foto se aplana sobre gris claro (polo blanco) en JPEG.
 FLATTEN = """async () => {
   document.querySelectorAll('.ic').forEach(el => {
     const cs = getComputedStyle(el, '::before');
@@ -32,7 +32,7 @@ FLATTEN = """async () => {
     const c = document.createElement('canvas');
     c.width = img.naturalWidth; c.height = img.naturalHeight;
     const g = c.getContext('2d');
-    g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0);
+    g.fillStyle = '#dfe4ec'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0);
     img.srcset = ''; img.src = c.toDataURL('image/jpeg', 0.9);
     await img.decode();
   }
