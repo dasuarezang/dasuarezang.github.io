@@ -1509,6 +1509,75 @@
     .net-label{fill:rgba(226,232,240,.75);}
     .net-proto{fill:rgba(147,197,253,.9);font-size:15px;}
   }
+  /* ===== Portada a pantalla completa (solo pantalla; el PDF no cambia) =====
+     Llena la ventana menos --peek, para que asome la linea azul y el inicio de la seccion siguiente */
+  @media screen{
+    .eyebrow{display:none;}
+    .hero{--peek:56px;min-height:calc(100vh - var(--peek));min-height:calc(100svh - var(--peek));}
+  }
+  @media screen and (min-width:901px){
+    /* --u crece con el ancho o con el alto, el que antes se agote */
+    .hero{
+      --u:min(1vw,1.75vh);grid-template-rows:1fr;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);
+      padding:88px max(4vw,calc((100% - 1700px) / 2)) 0;column-gap:calc(var(--u) * 2);
+    }
+    .hero .hero-net{--net-scale:1.38;}
+    .hero-inner{padding:0 0 calc(var(--u) * 2);}
+    .hero h1{font-size:clamp(3.2rem,calc(var(--u) * 7.9),9.5rem);line-height:.93;}
+    .typing{margin-top:calc(var(--u) * 2);font-size:clamp(1rem,calc(var(--u) * 1.6),1.75rem);}
+    .hero .role{margin-top:calc(var(--u) * 1.6);font-size:clamp(1.05rem,calc(var(--u) * 1.35),1.5rem);max-width:31em;}
+    .hero .loc{margin-top:calc(var(--u) * 1.2);font-size:clamp(.9rem,calc(var(--u) * 1.05),1.15rem);}
+    .contact-row{margin-top:calc(var(--u) * 2.8);gap:14px;}
+    .hero .contact-row a:not(.badge-link){height:clamp(40px,calc(var(--u) * 3),54px);padding:0 22px 0 20px;font-size:clamp(.74rem,calc(var(--u) * .85),.92rem);}
+    .profile-img{
+      height:min(calc(var(--u) * 46),680px,calc((100vh - 152px) / 1.14));
+      height:min(calc(var(--u) * 46),680px,calc((100svh - 152px) / 1.14));
+      max-height:none;max-width:100%;
+    }
+  }
+  @media screen and (min-width:901px) and (max-width:1200px){
+    .hero .hero-net{--net-scale:1.22;}
+    .hero .role{font-size:1rem;max-width:28em;}
+  }
+  /* Movil y tableta en vertical: la foto ocupa todo el alto que deja el texto */
+  @media screen and (max-width:900px){
+    .hero{--peek:40px;display:flex;flex-direction:column;padding-top:96px;}
+    .hero-inner{flex:none;align-self:stretch;padding-bottom:36px;}
+    .hero h1{font-size:clamp(2.9rem,13.5vw,5.6rem);}
+    .profile-img{flex:1 0 0;align-self:center;width:auto;aspect-ratio:1;min-height:250px;max-height:min(600px,92vw);max-width:100%;margin-top:auto;}
+  }
+  @media screen and (min-width:600px) and (max-width:900px) and (min-height:700px){
+    .typing{font-size:1.25rem;}
+    .hero .role{font-size:1.2rem;}
+  }
+  /* Moviles bajos: texto mas compacto para que la linea siga asomando */
+  @media screen and (max-width:480px) and (max-height:760px){
+    .hero{padding-top:80px;}
+    .hero h1{font-size:2.7rem;}
+    .typing{margin-top:14px;font-size:.88rem;}
+    .hero .role{margin-top:10px;font-size:.88rem;line-height:1.5;}
+    .hero .loc{margin-top:8px;}
+    .contact-row{margin-top:16px;}
+    .hero-inner{padding-bottom:28px;}
+    .contact-row{gap:8px;}
+    .hero .contact-row a:not(.badge-link){padding:0 9px 0 8px;letter-spacing:.06em;}
+    .profile-img{min-height:180px;}
+  }
+  @media screen and (max-width:374px){
+    .contact-row{gap:6px;}
+    .hero .contact-row a:not(.badge-link){font-size:.6rem;gap:6px;letter-spacing:.04em;}
+  }
+  /* Movil en horizontal: dos columnas */
+  @media screen and (orientation:landscape) and (min-width:540px) and (max-width:1000px) and (max-height:560px){
+    .hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);grid-template-rows:1fr;align-items:end;column-gap:16px;padding:76px 28px 0;text-align:left;}
+    .hero-inner{align-self:center;align-items:flex-start;text-align:left;padding-bottom:12px;}
+    .hero h1{font-size:clamp(2rem,9.5vh,3rem);}
+    .typing{margin-top:10px;font-size:.85rem;}
+    .hero .role{margin-top:8px;font-size:.85rem;line-height:1.45;}
+    .hero .loc{margin-top:6px;}
+    .contact-row{justify-content:flex-start;margin-top:12px;}
+    .profile-img{justify-self:center;width:auto;height:min(calc((100vh - 116px) / 1.22),30vw);min-height:0;max-height:none;margin:0;}
+  }
 </style>
 </head>
 <body>
