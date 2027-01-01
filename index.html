@@ -1596,6 +1596,28 @@
   }
   @keyframes cueDrop{0%{opacity:.15;translate:0 -5px;}50%{opacity:1;}100%{opacity:.15;translate:0 5px;}}
   @media (prefers-reduced-motion:reduce){.scroll-cue i{animation:none !important;}}
+  /* Fondo animado de la portada (shader "Silk"). Sin WebGL se queda el degradado de siempre */
+  .hero-silk{display:none;}
+  @media screen{
+    .hero-silk{display:block;position:absolute;inset:0;width:100%;height:100%;z-index:-3;pointer-events:none;opacity:0;transition:opacity 1.2s;}
+    .hero.silk .hero-silk{opacity:1;}
+    /* Velo oscuro: el shader llega casi a blanco y el texto va en blanco */
+    .hero.silk::before{background:linear-gradient(90deg,rgba(5,7,12,.74) 0,rgba(5,7,12,.56) 40%,rgba(5,7,12,.14) 75%,rgba(5,7,12,.08) 100%);}
+    .hero.silk::after{display:none;}
+    .hero.silk .net-label{fill:rgba(255,255,255,.82);}
+    .hero.silk .net-proto{fill:#a9d2ff;}
+    .hero.silk .net-link{stroke:rgba(169,210,255,.55);}
+    .hero.silk .role{color:rgba(255,255,255,.86);}
+    .hero.silk .loc{color:rgba(255,255,255,.74);}
+  }
+  @media screen and (max-width:900px){
+    .hero.silk::before{background:linear-gradient(180deg,rgba(5,7,12,.72) 0,rgba(5,7,12,.6) 55%,rgba(5,7,12,.18) 100%);}
+  }
+  /* Mismo ancho en los tres idiomas: los tres textos ocupan la misma celda y solo se ve el activo */
+  .fixw{display:inline-grid;justify-items:center;}
+  .fixw > span{display:block !important;grid-area:1 / 1;visibility:hidden;white-space:nowrap;}
+  body:has(#lang-es:checked) .fixw > .t-es,body:has(#lang-en:checked) .fixw > .t-en,body:has(#lang-ca:checked) .fixw > .t-ca,
+  #lang-es:checked ~ * .fixw > .t-es,#lang-en:checked ~ * .fixw > .t-en,#lang-ca:checked ~ * .fixw > .t-ca{visibility:inherit;}
 </style>
 </head>
 <body>
@@ -1610,12 +1632,12 @@
   <div class="nav-inner">
     <a href="#top" class="brand"><span class="logo-term" aria-hidden="true">&gt;_ DSA</span><span class="brand-name">Daniel <span>Suárez Angosto</span></span></a>
     <nav class="links" id="navLinks">
-      <a href="#sobre-mi" data-i18n="nav.about"><span class="t-es">Sobre mí</span><span class="t-en" lang="en">About me</span><span class="t-ca" lang="ca">Sobre mi</span></a>
-      <a href="#educacion" data-i18n="nav.edu"><span class="t-es">Educación</span><span class="t-en" lang="en">Education</span><span class="t-ca" lang="ca">Formació</span></a>
-      <a href="#experiencia" data-i18n="nav.exp"><span class="t-es">Experiencia</span><span class="t-en" lang="en">Experience</span><span class="t-ca" lang="ca">Experiència</span></a>
-      <a href="#proyectos" data-i18n="nav.proj"><span class="t-es">Proyectos</span><span class="t-en" lang="en">Projects</span><span class="t-ca" lang="ca">Projectes</span></a>
-      <a href="#habilidades" data-i18n="nav.skills"><span class="t-es">Habilidades</span><span class="t-en" lang="en">Skills</span><span class="t-ca" lang="ca">Habilitats</span></a>
-      <a href="#certificados" data-i18n="nav.certs"><span class="t-es">Certificados</span><span class="t-en" lang="en">Certificates</span><span class="t-ca" lang="ca">Certificats</span></a>
+      <a href="#sobre-mi" data-i18n="nav.about"><span class="fixw"><span class="t-es">Sobre mí</span><span class="t-en" lang="en">About me</span><span class="t-ca" lang="ca">Sobre mi</span></span></a>
+      <a href="#educacion" data-i18n="nav.edu"><span class="fixw"><span class="t-es">Educación</span><span class="t-en" lang="en">Education</span><span class="t-ca" lang="ca">Formació</span></span></a>
+      <a href="#experiencia" data-i18n="nav.exp"><span class="fixw"><span class="t-es">Experiencia</span><span class="t-en" lang="en">Experience</span><span class="t-ca" lang="ca">Experiència</span></span></a>
+      <a href="#proyectos" data-i18n="nav.proj"><span class="fixw"><span class="t-es">Proyectos</span><span class="t-en" lang="en">Projects</span><span class="t-ca" lang="ca">Projectes</span></span></a>
+      <a href="#habilidades" data-i18n="nav.skills"><span class="fixw"><span class="t-es">Habilidades</span><span class="t-en" lang="en">Skills</span><span class="t-ca" lang="ca">Habilitats</span></span></a>
+      <a href="#certificados" data-i18n="nav.certs"><span class="fixw"><span class="t-es">Certificados</span><span class="t-en" lang="en">Certificates</span><span class="t-ca" lang="ca">Certificats</span></span></a>
           <div class="nav-foot">
         <span class="nav-foot-label"><span class="t-es">Contacto</span><span class="t-en" lang="en">Contact</span><span class="t-ca" lang="ca">Contacte</span></span>
         <span class="nav-foot-box">
@@ -1643,6 +1665,7 @@
 
 <main id="main" tabindex="-1">
 <section class="hero" id="top">
+  <canvas class="hero-silk" aria-hidden="true"></canvas>
   <!-- Red de la portada: el recorrido real de los datos en VitalLink (sensores → … → web) -->
   <svg class="hero-net" viewBox="0 0 1000 1000" aria-hidden="true" focusable="false">
     <path class="net-link" d="M150 700 L185 465 L295 280 L500 190 L705 280 L815 465 L850 700"/>
@@ -1704,7 +1727,7 @@
     <p class="role" data-i18n="hero.role"><span class="t-es">Estudiante de cuarto año de Ingeniería de Telecomunicación (Telemática) en la ETSETB UPC, enfocado en el diseño, despliegue y seguridad de infraestructuras de red.</span><span class="t-en" lang="en">Fourth-year Telecommunications Engineering student (Telematics) at ETSETB UPC, focused on the design, deployment and security of network infrastructure.</span><span class="t-ca" lang="ca">Estudiant de quart curs d’Enginyeria de Telecomunicació (Telemàtica) a l’ETSETB UPC, centrat en el disseny, el desplegament i la seguretat d’infraestructures de xarxa.</span></p>
     <div class="loc"><i class="ic ic-map-pin"></i><span data-i18n="hero.loc"><span class="t-es">Barcelona, España</span><span class="t-en" lang="en">Barcelona, Spain</span><span class="t-ca" lang="ca">Barcelona, Espanya</span></span></div>
     <div class="contact-row">
-      <a class="cmd cmd-primary" href="mailto:daniel.suarez.angosto@gmail.com" title="daniel.suarez.angosto@gmail.com"><i class="ic ic-envelope-simple"></i><span class="t-es">correo</span><span class="t-en" lang="en">email</span><span class="t-ca" lang="ca">correu</span></a>
+      <a class="cmd cmd-primary" href="mailto:daniel.suarez.angosto@gmail.com" title="daniel.suarez.angosto@gmail.com"><i class="ic ic-envelope-simple"></i><span class="fixw"><span class="t-es">correo</span><span class="t-en" lang="en">email</span><span class="t-ca" lang="ca">correu</span></span></a>
       <a class="cmd" href="https://linkedin.com/in/daniel-suarez-angosto" target="_blank" rel="noopener" data-print="linkedin.com/in/daniel-suarez-angosto"><i class="ic ic-linkedin-logo"></i><span class="lbl">linkedin</span><span class="ext" aria-hidden="true">↗</span></a>
       <a class="cmd" href="https://github.com/dasuarezang" target="_blank" rel="noopener" data-print="github.com/dasuarezang"><i class="ic ic-github-logo"></i><span class="lbl">github</span><span class="ext" aria-hidden="true">↗</span></a>
     </div>
@@ -1718,9 +1741,8 @@
     <div class="section-head"><span class="sec-tag" aria-hidden="true"><span class="sp">$</span>cd ~/<span class="t-es">sobre-mi</span><span class="t-en" lang="en">about</span><span class="t-ca" lang="ca">sobre-mi</span></span><h2 data-i18n="about.title"><span class="t-es">Sobre mí</span><span class="t-en" lang="en">About me</span><span class="t-ca" lang="ca">Sobre mi</span></h2></div>
     <div class="about">
       <div class="about-text">
-        <p data-i18n="about.p1"><span class="t-es">Mi objetivo es el diseño, despliegue y seguridad de infraestructuras de red. Tengo una base sólida en la capa física, el enrutamiento y los protocolos que sostienen las redes modernas, y me interesa especialmente cómo la automatización y el código pueden modernizar las arquitecturas de red.</span><span class="t-en" lang="en">My goal is the design, deployment and security of network infrastructure. I have a solid grounding in the physical layer, routing and the protocols behind modern networks, and I’m especially interested in how automation and code can modernize network architectures.</span><span class="t-ca" lang="ca">El meu objectiu és el disseny, el desplegament i la seguretat d’infraestructures de xarxa. Tinc una base sòlida en la capa física, l’encaminament i els protocols que sostenen les xarxes modernes, i m’interessa especialment com l’automatització i el codi poden modernitzar les arquitectures de xarxa.</span></p>
-        <p data-i18n="about.p2"><span class="t-es">He complementado la carrera con certificaciones de Cisco (redes y ciberseguridad), IBM (IA) y Harvard (Python y SQL), y lo he llevado a la práctica en proyectos como VitalLink, un sistema IoT completo sobre LoRaWAN.</span><span class="t-en" lang="en">I’ve complemented my degree with certifications from Cisco (networking and cybersecurity), IBM (AI) and Harvard (Python and SQL), and put them into practice in projects such as VitalLink, an end-to-end IoT system over LoRaWAN.</span><span class="t-ca" lang="ca">He complementat la carrera amb certificacions de Cisco (xarxes i ciberseguretat), IBM (IA) i Harvard (Python i SQL), i ho he portat a la pràctica en projectes com VitalLink, un sistema IoT complet sobre LoRaWAN.</span></p>
-        <p data-i18n="about.p3"><span class="t-es">Como vicepresidente del Fòrum Telecos UPC coordino al equipo que hace posibles eventos con más de 500 alumnos. Ahí he aprendido a coordinar personas, comunicar ideas complejas y mantener la cabeza fría bajo presión.</span><span class="t-en" lang="en">As Vice President of Fòrum Telecos UPC, I coordinate the team behind events with more than 500 students. There I’ve learned to coordinate people, communicate complex ideas and keep a cool head under pressure.</span><span class="t-ca" lang="ca">Com a vicepresident del Fòrum Telecos UPC coordino l’equip que fa possibles esdeveniments amb més de 500 alumnes. Allà he après a coordinar persones, comunicar idees complexes i mantenir el cap fred sota pressió.</span></p>
+        <p data-i18n="about.p1"><span class="t-es">Me apasionan las redes y la ciberseguridad: diseñar infraestructuras que funcionen, desplegarlas y protegerlas. Quiero entender cada capa, desde el cable hasta la aplicación, y saber por dónde puede fallar o ser atacada.</span><span class="t-en" lang="en">I am passionate about networks and cybersecurity: designing infrastructure that works, deploying it and protecting it. I want to understand every layer, from the cable to the application, and know where it can fail or be attacked.</span><span class="t-ca" lang="ca">M’apassionen les xarxes i la ciberseguretat: dissenyar infraestructures que funcionin, desplegar-les i protegir-les. Vull entendre cada capa, des del cable fins a l’aplicació, i saber per on pot fallar o ser atacada.</span></p>
+        <p data-i18n="about.p2"><span class="t-es">Me formo con certificaciones de Cisco en redes y ciberseguridad, y lo pongo en práctica construyendo: VitalLink, que envía constantes vitales por LoRaWAN; Kreix, con los datos cifrados con AES; y MORFEO, que busca el punto de rotura de un servidor antes de que lo encuentren sus usuarios.</span><span class="t-en" lang="en">I train with Cisco certifications in networking and cybersecurity, and I put it into practice by building: VitalLink, which sends vital signs over LoRaWAN; Kreix, with AES-encrypted data; and MORFEO, which finds a server’s breaking point before its users do.</span><span class="t-ca" lang="ca">Em formo amb certificacions de Cisco en xarxes i ciberseguretat, i ho poso en pràctica construint: VitalLink, que envia constants vitals per LoRaWAN; Kreix, amb les dades xifrades amb AES; i MORFEO, que busca el punt de trencament d’un servidor abans que el trobin els seus usuaris.</span></p>
       </div>
     </div>
   </div>
@@ -1806,9 +1828,9 @@
           <span class="proj-toggle" aria-hidden="true"><i class="ic ic-plus"></i></span>
         </summary>
         <ul>
-          <li data-i18n="p7.l1"><span class="t-es">Desarrollamos entre ocho estudiantes, como respuesta a un reto real de ITnow, un motor que lee el .jar de una aplicación Java y sus logs, aprende cómo la usan los clientes y genera planes de prueba de JMeter que reproducen ese tráfico a cualquier escala.</span><span class="t-en" lang="en">As a team of eight students answering a real ITnow challenge, we built an engine that reads a Java application’s .jar and logs, learns how customers use it and generates JMeter test plans that reproduce that traffic at any scale.</span><span class="t-ca" lang="ca">Entre vuit estudiants, com a resposta a un repte real d’ITnow, vam desenvolupar un motor que llegeix el .jar d’una aplicació Java i els seus logs, aprèn com la fan servir els clients i genera plans de prova de JMeter que reprodueixen aquest trànsit a qualsevol escala.</span></li>
-          <li data-i18n="p7.l2"><span class="t-es">El laboratorio ejecuta la aplicación aislada en Kubernetes sobre Docker, la somete a ese tráfico, permite seguir la prueba en directo en Grafana y entrega un veredicto con el punto de rotura, lo que se saturó primero y los endpoints más débiles, para dimensionar mejor los recursos.</span><span class="t-en" lang="en">The lab runs the application isolated on Kubernetes over Docker, hits it with that traffic, shows the test live in Grafana and delivers a verdict with the breaking point, what saturated first and the weakest endpoints, so resources can be sized better.</span><span class="t-ca" lang="ca">El laboratori executa l’aplicació aïllada a Kubernetes sobre Docker, la sotmet a aquest trànsit, permet seguir la prova en directe a Grafana i entrega un veredicte amb el punt de trencament, el que s’ha saturat primer i els endpoints més febles, per dimensionar millor els recursos.</span></li>
-          <li data-i18n="p7.l3"><span class="t-es">En el equipo Java construí la aplicación de referencia, una API bancaria con Java 21, Spring Boot 3 y PostgreSQL preparada para varias réplicas, el simulador de usuarios que genera tráfico HTTP real contra ella y la recogida de los logs de todas las réplicas.</span><span class="t-en" lang="en">In the Java team I built the reference application, a banking API with Java 21, Spring Boot 3 and PostgreSQL ready to run as several replicas, the user simulator that generates real HTTP traffic against it and the log collection across all replicas.</span><span class="t-ca" lang="ca">A l’equip Java vaig construir l’aplicació de referència, una API bancària amb Java 21, Spring Boot 3 i PostgreSQL preparada per a diverses rèpliques, el simulador d’usuaris que genera trànsit HTTP real contra ella i la recollida dels logs de totes les rèpliques.</span></li>
+          <li data-i18n="p7.l1"><span class="t-es">Reto real de ITnow (PAE UPC), en un equipo de 8: un motor que analiza el .jar y los logs de una aplicación Java y genera planes de prueba de JMeter que reproducen el uso de sus clientes a cualquier escala.</span><span class="t-en" lang="en">Real ITnow challenge (UPC PAE), in a team of 8: an engine that analyses a Java application's .jar and logs and generates JMeter test plans that reproduce its customers' usage at any scale.</span><span class="t-ca" lang="ca">Repte real d'ITnow (PAE UPC), en un equip de 8: un motor que analitza el .jar i els logs d'una aplicació Java i genera plans de prova de JMeter que reprodueixen l'ús dels seus clients a qualsevol escala.</span></li>
+          <li data-i18n="p7.l2"><span class="t-es">La aplicación se ejecuta aislada en Kubernetes, se sigue en Grafana y se obtiene un veredicto con el punto de rotura y los endpoints más débiles.</span><span class="t-en" lang="en">The application runs isolated in Kubernetes, is monitored in Grafana and gets a verdict with its breaking point and weakest endpoints.</span><span class="t-ca" lang="ca">L'aplicació s'executa aïllada a Kubernetes, se segueix a Grafana i s'obté un veredicte amb el punt de trencament i els endpoints més febles.</span></li>
+          <li data-i18n="p7.l3"><span class="t-es">Construí la API bancaria de referencia (Java 21, Spring Boot 3, PostgreSQL con réplicas), el simulador de usuarios y la recogida de logs.</span><span class="t-en" lang="en">I built the reference banking API (Java 21, Spring Boot 3, replicated PostgreSQL), the user simulator and the log collection.</span><span class="t-ca" lang="ca">Vaig construir l'API bancària de referència (Java 21, Spring Boot 3, PostgreSQL amb rèpliques), el simulador d'usuaris i la recollida de logs.</span></li>
         </ul>
         <a class="proj-link" href="https://github.com/dasuarezang/pae-itnow-synthetic-traffic" target="_blank" rel="noopener"><i class="ic ic-github-logo"></i><span class="t-es">Ver el código en GitHub</span><span class="t-en" lang="en">View the code on GitHub</span><span class="t-ca" lang="ca">Veure el codi a GitHub</span><i class="ic ic-arrow-up-right"></i></a>
       </details>
@@ -1823,9 +1845,9 @@
           <span class="proj-toggle" aria-hidden="true"><i class="ic ic-plus"></i></span>
         </summary>
         <ul>
-          <li data-i18n="p8.l1"><span class="t-es">Diseñé y desarrollé una web para estudiar el inglés del FCE (Cambridge First) a partir de los apuntes de clase: teoría ordenada por temas y práctica con preguntas tipo test, relacionar, rellenar huecos, ordenar palabras y flashcards.</span><span class="t-en" lang="en">Designed and developed a website to study English for the FCE (Cambridge First) from class notes: theory organized by unit and practice with multiple choice, matching, gap filling, word ordering and flashcards.</span><span class="t-ca" lang="ca">Vaig dissenyar i desenvolupar un web per estudiar l’anglès de l’FCE (Cambridge First) a partir dels apunts de classe: teoria ordenada per temes i pràctica amb preguntes tipus test, relacionar, omplir buits, ordenar paraules i flashcards.</span></li>
-          <li data-i18n="p8.l2"><span class="t-es">Las frases rotan para no memorizar respuestas, los fallos repetidos se agrupan para repasarlos y hay un modo examen cronometrado. El progreso se guarda en el propio navegador y se puede pasar a otro dispositivo.</span><span class="t-en" lang="en">Sentences rotate so answers are not memorized, repeated mistakes are grouped for review and there is a timed exam mode. Progress is stored in the browser and can be moved to another device.</span><span class="t-ca" lang="ca">Les frases van rotant per no memoritzar respostes, les errades repetides s’agrupen per repassar-les i hi ha un mode examen cronometrat. El progrés es desa al mateix navegador i es pot passar a un altre dispositiu.</span></li>
-          <li data-i18n="p8.l3"><span class="t-es">Está hecha con HTML, CSS y JavaScript puro, sin dependencias; se puede instalar en el móvil, funciona sin conexión y tiene más de 140 pruebas automáticas.</span><span class="t-en" lang="en">Built with plain HTML, CSS and JavaScript with no dependencies; it can be installed on a phone, works offline and has over 140 automated tests.</span><span class="t-ca" lang="ca">Està feta amb HTML, CSS i JavaScript pur, sense dependències; es pot instal·lar al mòbil, funciona sense connexió i té més de 140 proves automàtiques.</span></li>
+          <li data-i18n="p8.l1"><span class="t-es">Web para preparar el inglés del First a partir de los apuntes de clase: teoría, tests, huecos y flashcards.</span><span class="t-en" lang="en">Website to prepare for the First (FCE) English exam from class notes: theory, quizzes, gap fills and flashcards.</span><span class="t-ca" lang="ca">Web per preparar l’anglès del First a partir dels apunts de classe: teoria, tests, buits i flashcards.</span></li>
+          <li data-i18n="p8.l2"><span class="t-es">Modo examen, repaso de fallos y progreso guardado en el navegador.</span><span class="t-en" lang="en">Exam mode, review of mistakes and progress saved in the browser.</span><span class="t-ca" lang="ca">Mode examen, repàs d’errors i progrés desat al navegador.</span></li>
+          <li data-i18n="p8.l3"><span class="t-es">HTML, CSS y JavaScript sin dependencias; instalable, funciona sin conexión y tiene más de 140 pruebas.</span><span class="t-en" lang="en">Dependency-free HTML, CSS and JavaScript; installable, works offline and has more than 140 tests.</span><span class="t-ca" lang="ca">HTML, CSS i JavaScript sense dependències; instal·lable, funciona sense connexió i té més de 140 proves.</span></li>
         </ul>
         <a class="proj-link" href="https://dasuarezang.github.io/fce-practice/" target="_blank" rel="noopener"><i class="ic ic-globe"></i><span class="t-es">Visitar FCE Practice</span><span class="t-en" lang="en">Visit FCE Practice</span><span class="t-ca" lang="ca">Visitar FCE Practice</span><i class="ic ic-arrow-up-right"></i></a>
         <a class="proj-link" href="https://github.com/dasuarezang/fce-practice" target="_blank" rel="noopener"><i class="ic ic-github-logo"></i><span class="t-es">Ver el código en GitHub</span><span class="t-en" lang="en">View the code on GitHub</span><span class="t-ca" lang="ca">Veure el codi a GitHub</span><i class="ic ic-arrow-up-right"></i></a>
@@ -1841,10 +1863,9 @@
           <span class="proj-toggle" aria-hidden="true"><i class="ic ic-plus"></i></span>
         </summary>
         <ul>
-          <li data-i18n="p6.l1"><span class="t-es">Diseñé y desarrollé una aplicación de finanzas personales y cartera de inversión para Windows (Python y PySide6) y para el móvil que funciona 100 % sin conexión: importa los extractos CSV y Excel del banco (Imagin, MyInvestor o cualquier otro, con un asistente que aprende sus columnas) sin duplicar movimientos y calcula patrimonio, ahorro, previsión a fin de mes, TIR y TWR.</span><span class="t-en" lang="en">Designed and developed a personal finance and investment portfolio app for Windows (Python and PySide6) and mobile that works 100% offline: it imports bank CSV and Excel statements (Imagin, MyInvestor or any other bank, with a wizard that learns their columns) without duplicating transactions, and computes net worth, savings, end-of-month forecast, IRR and TWR.</span><span class="t-ca" lang="ca">Vaig dissenyar i desenvolupar una aplicació de finances personals i cartera d’inversió per a Windows (Python i PySide6) i per al mòbil que funciona 100 % sense connexió: importa els extractes CSV i Excel del banc (Imagin, MyInvestor o qualsevol altre, amb un assistent que n’aprèn les columnes) sense duplicar moviments i calcula patrimoni, estalvi, previsió a final de mes, TIR i TWR.</span></li>
-          <li data-i18n="p6.l2"><span class="t-es">Protegí los datos con cifrado autenticado AES y una clave derivada de la contraseña maestra con PBKDF2-SHA256 (600.000 iteraciones): en disco solo hay un archivo cifrado, se descifra en memoria y se bloquea solo tras unos minutos sin uso, con copias de seguridad cifradas.</span><span class="t-en" lang="en">Protected the data with authenticated AES encryption and a key derived from the master password with PBKDF2-SHA256 (600,000 iterations): only an encrypted file lives on disk, it is decrypted in memory and locks itself after a few idle minutes, with encrypted backups.</span><span class="t-ca" lang="ca">Vaig protegir les dades amb xifratge autenticat AES i una clau derivada de la contrasenya mestra amb PBKDF2-SHA256 (600.000 iteracions): al disc només hi ha un fitxer xifrat, es desxifra en memòria i es bloqueja sol després d’uns minuts sense ús, amb còpies de seguretat xifrades.</span></li>
-          <li data-i18n="p6.l3"><span class="t-es">La cubrí con más de 650 pruebas automáticas (pytest), la traduje a tres idiomas y la empaqueté con PyInstaller e Inno Setup en un instalador para Windows, publicado junto a una web de descarga y guía trilingüe en GitHub Pages. El código está disponible bajo licencia PolyForm Strict.</span><span class="t-en" lang="en">Covered it with over 650 automated tests (pytest), translated it into three languages and packaged it with PyInstaller and Inno Setup into a Windows installer, published alongside a trilingual download and guide website on GitHub Pages. The source is available under the PolyForm Strict license.</span><span class="t-ca" lang="ca">La vaig cobrir amb més de 650 proves automàtiques (pytest), la vaig traduir a tres idiomes i la vaig empaquetar amb PyInstaller i Inno Setup en un instal·lador per a Windows, publicat juntament amb una web de descàrrega i guia trilingüe a GitHub Pages. El codi és disponible sota la llicència PolyForm Strict.</span></li>
-          <li data-i18n="p6.l4"><span class="t-es">Llevé la misma lógica al móvil como app web instalable (PWA) para Android e iPhone: el código Python se ejecuta en el navegador con Pyodide, funciona sin conexión y guarda los datos cifrados en el móvil. Los datos pasan del ordenador al móvil con un código QR animado que lee la cámara (fountain code), sin cables ni red.</span><span class="t-en" lang="en">Brought the same logic to mobile as an installable web app (PWA) for Android and iPhone: the Python code runs in the browser with Pyodide, works offline and keeps the data encrypted on the phone. Data moves from the computer to the phone through an animated QR code read by the camera (fountain code), with no cables or network.</span><span class="t-ca" lang="ca">Vaig portar la mateixa lògica al mòbil com a app web instal·lable (PWA) per a Android i iPhone: el codi Python s’executa al navegador amb Pyodide, funciona sense connexió i desa les dades xifrades al mòbil. Les dades passen de l’ordinador al mòbil amb un codi QR animat que llegeix la càmera (fountain code), sense cables ni xarxa.</span></li>
+          <li data-i18n="p6.l1"><span class="t-es">Aplicación de finanzas y cartera de inversión para Windows (Python, PySide6) que funciona sin conexión: importa extractos CSV y Excel sin duplicar movimientos y calcula patrimonio, ahorro, TIR y TWR.</span><span class="t-en" lang="en">Finance and investment portfolio app for Windows (Python, PySide6) that works offline: imports CSV and Excel statements without duplicates and computes net worth, savings, IRR and TWR.</span><span class="t-ca" lang="ca">Aplicació de finances i cartera d'inversió per a Windows (Python, PySide6) que funciona sense connexió: importa extractes CSV i Excel sense duplicar moviments i calcula patrimoni, estalvi, TIR i TWR.</span></li>
+          <li data-i18n="p6.l2"><span class="t-es">Datos protegidos con cifrado AES y clave derivada con PBKDF2; más de 650 pruebas automáticas, tres idiomas e instalador para Windows.</span><span class="t-en" lang="en">Data protected with AES encryption and a PBKDF2-derived key; more than 650 automated tests, three languages and a Windows installer.</span><span class="t-ca" lang="ca">Dades protegides amb xifratge AES i clau derivada amb PBKDF2; més de 650 proves automàtiques, tres idiomes i instal·lador per a Windows.</span></li>
+          <li data-i18n="p6.l3"><span class="t-es">Versión móvil como PWA, ejecutando el mismo código Python con Pyodide; los datos se traspasan con un QR animado, sin red.</span><span class="t-en" lang="en">Mobile version as a PWA, running the same Python code with Pyodide; data is transferred with an animated QR code, no network.</span><span class="t-ca" lang="ca">Versió mòbil com a PWA, executant el mateix codi Python amb Pyodide; les dades es traspassen amb un QR animat, sense xarxa.</span></li>
         </ul>
         <a class="proj-link" href="https://dasuarezang.github.io/kreix-web/" target="_blank" rel="noopener"><i class="ic ic-globe"></i><span class="t-es">Visitar la web de Kreix</span><span class="t-en" lang="en">Visit the Kreix website</span><span class="t-ca" lang="ca">Visitar la web de Kreix</span><i class="ic ic-arrow-up-right"></i></a>
         <a class="proj-link" href="https://github.com/dasuarezang/kreix" target="_blank" rel="noopener"><i class="ic ic-github-logo"></i><span class="t-es">Ver el código en GitHub</span><span class="t-en" lang="en">View the code on GitHub</span><span class="t-ca" lang="ca">Veure el codi a GitHub</span><i class="ic ic-arrow-up-right"></i></a>
@@ -1860,9 +1881,9 @@
           <span class="proj-toggle" aria-hidden="true"><i class="ic ic-plus"></i></span>
         </summary>
         <ul>
-          <li data-i18n="p5.l1"><span class="t-es">Diseñé y desarrollé mi web de CV personal como una página rápida, accesible y sin dependencias, con estética de ingeniería de redes, usando HTML5, CSS3 (Grid, Flexbox, scroll-snap, :has()) y JavaScript puro solo como mejora progresiva, de modo que todo carga desde una única página sin servidores de terceros.</span><span class="t-en" lang="en">Designed and developed my personal CV website as a fast, accessible, dependency-free web page with a network-engineering look and feel, using HTML5, CSS3 (Grid, Flexbox, scroll-snap, :has()) and vanilla JavaScript only as progressive enhancement, so everything loads from a single page without third-party servers.</span><span class="t-ca" lang="ca">Vaig dissenyar i desenvolupar el meu web de CV personal com una pàgina ràpida, accessible i sense dependències, amb estètica d’enginyeria de xarxes, amb HTML5, CSS3 (Grid, Flexbox, scroll-snap, :has()) i JavaScript pur només com a millora progressiva, de manera que tot carrega des d’una única pàgina sense servidors de tercers.</span></li>
-          <li data-i18n="p5.l2"><span class="t-es">La hice totalmente trilingüe (español, inglés y catalán) con cambio de idioma instantáneo, y diseñé una interfaz inspirada en la terminal que incluye una línea de tiempo de experiencia estilo traceroute, un diagrama de red VitalLink animado en la portada y una terminal interactiva oculta que responde a comandos como whoami, projects o skills con el propio contenido del CV.</span><span class="t-en" lang="en">Made it fully trilingual (Spanish, English and Catalan) with instant language switching, and designed a terminal-inspired interface that includes a traceroute-style experience timeline, an animated VitalLink network diagram on the landing page, and a hidden interactive terminal that answers commands such as whoami, projects or skills using the CV’s own content.</span><span class="t-ca" lang="ca">La vaig fer totalment trilingüe (castellà, anglès i català) amb canvi d’idioma instantani, i vaig dissenyar una interfície inspirada en el terminal que inclou una línia de temps d’experiència estil traceroute, un diagrama de xarxa VitalLink animat a la portada i un terminal interactiu ocult que respon a comandes com whoami, projects o skills amb el propi contingut del CV.</span></li>
-          <li data-i18n="p5.l3"><span class="t-es">Automaticé el control de calidad con scripts de Python (Playwright y axe) que generan los CV en PDF descargables en cada idioma y verifican traducciones, enlaces, accesibilidad y maquetación en cada push mediante GitHub Actions. El resultado es una web responsive (de 280 px a 4K, con modo oscuro automático), con un LCP de unos 1,8 s y sin errores de accesibilidad, alojada en GitHub Pages.</span><span class="t-en" lang="en">Automated quality control with Python scripts (Playwright and axe) that generate the downloadable PDF CVs in each language and verify translations, links, accessibility and layout on every push through GitHub Actions. The result is a responsive site (from 280 px to 4K, with automatic dark mode) with an LCP of about 1.8 s and no accessibility errors, hosted on GitHub Pages.</span><span class="t-ca" lang="ca">Vaig automatitzar el control de qualitat amb scripts de Python (Playwright i axe) que generen els CV en PDF descarregables en cada idioma i verifiquen traduccions, enllaços, accessibilitat i maquetació a cada push mitjançant GitHub Actions. El resultat és un web responsive (de 280 px a 4K, amb mode fosc automàtic), amb un LCP d’uns 1,8 s i sense errors d’accessibilitat, allotjat a GitHub Pages.</span></li>
+          <li data-i18n="p5.l1"><span class="t-es">Web rápida, accesible y trilingüe en HTML, CSS y JavaScript, sin dependencias.</span><span class="t-en" lang="en">Fast, accessible, trilingual website in HTML, CSS and JavaScript, with no dependencies.</span><span class="t-ca" lang="ca">Web ràpida, accessible i trilingüe en HTML, CSS i JavaScript, sense dependències.</span></li>
+          <li data-i18n="p5.l2"><span class="t-es">Estética de redes: experiencia como un traceroute, diagrama de VitalLink y terminal oculta.</span><span class="t-en" lang="en">Networking look: experience as a traceroute, VitalLink diagram and a hidden terminal.</span><span class="t-ca" lang="ca">Estètica de xarxes: experiència com un traceroute, diagrama de VitalLink i terminal oculta.</span></li>
+          <li data-i18n="p5.l3"><span class="t-es">PDF del CV y comprobaciones automáticas con Python, Playwright y GitHub Actions.</span><span class="t-en" lang="en">CV PDFs and automated checks with Python, Playwright and GitHub Actions.</span><span class="t-ca" lang="ca">PDF del CV i comprovacions automàtiques amb Python, Playwright i GitHub Actions.</span></li>
         </ul>
         <a class="proj-link" href="https://github.com/dasuarezang/dasuarezang.github.io" target="_blank" rel="noopener"><i class="ic ic-github-logo"></i><span class="t-es">Ver el código en GitHub</span><span class="t-en" lang="en">View the code on GitHub</span><span class="t-ca" lang="ca">Veure el codi a GitHub</span><i class="ic ic-arrow-up-right"></i></a>
       </details>
@@ -1876,9 +1897,8 @@
           <span class="proj-toggle" aria-hidden="true"><i class="ic ic-plus"></i></span>
         </summary>
         <ul>
-          <li data-i18n="p1.l1"><span class="t-es">Lideré el desarrollo de un software orientado a la creación de redes P2P para la distribución de cargas de cómputo intensivas (LLMs) durante la HackUPC.</span><span class="t-en" lang="en">Led the development of software for building P2P networks to distribute compute-intensive workloads (LLMs) during HackUPC.</span><span class="t-ca" lang="ca">Vaig liderar el desenvolupament d’un programari orientat a la creació de xarxes P2P per a la distribució de càrregues de còmput intensives (LLMs) durant la HackUPC.</span></li>
-          <li data-i18n="p1.l2"><span class="t-es">Implementé la arquitectura de red utilizando JavaScript, HyperSwarm y SmolLM2 para la integración del modelo de lenguaje.</span><span class="t-en" lang="en">Implemented the network architecture using JavaScript, HyperSwarm and SmolLM2 for language model integration.</span><span class="t-ca" lang="ca">Vaig implementar l’arquitectura de xarxa amb JavaScript, HyperSwarm i SmolLM2 per a la integració del model de llenguatge.</span></li>
-          <li data-i18n="p1.l3"><span class="t-es">Diseñé la interfaz de usuario mediante HTML para el control y gestión del reparto de tareas en la red.</span><span class="t-en" lang="en">Designed the HTML user interface to control and manage task distribution across the network.</span><span class="t-ca" lang="ca">Vaig dissenyar la interfície d’usuari en HTML per al control i la gestió del repartiment de tasques a la xarxa.</span></li>
+          <li data-i18n="p1.l1"><span class="t-es">Lideré el desarrollo en la HackUPC de una red P2P que reparte cargas de cómputo intensivas (LLMs) entre varios nodos.</span><span class="t-en" lang="en">Led the development at HackUPC of a P2P network that shares compute-heavy workloads (LLMs) across nodes.</span><span class="t-ca" lang="ca">Vaig liderar a la HackUPC el desenvolupament d’una xarxa P2P que reparteix càrregues de còmput intensives (LLMs) entre nodes.</span></li>
+          <li data-i18n="p1.l2"><span class="t-es">Implementé la red con JavaScript, HyperSwarm y SmolLM2, y diseñé la interfaz de control en HTML.</span><span class="t-en" lang="en">Implemented the network with JavaScript, HyperSwarm and SmolLM2, and designed the HTML control interface.</span><span class="t-ca" lang="ca">Vaig implementar la xarxa amb JavaScript, HyperSwarm i SmolLM2, i vaig dissenyar la interfície de control en HTML.</span></li>
         </ul>
         <a class="proj-link" href="https://github.com/dasuarezang/HACKUPC-P2P-2026" target="_blank" rel="noopener"><i class="ic ic-github-logo"></i><span class="t-es">Ver el código en GitHub</span><span class="t-en" lang="en">View the code on GitHub</span><span class="t-ca" lang="ca">Veure el codi a GitHub</span><i class="ic ic-arrow-up-right"></i></a>
       </details>
@@ -1893,9 +1913,9 @@
           <span class="proj-toggle" aria-hidden="true"><i class="ic ic-plus"></i></span>
         </summary>
         <ul>
-          <li data-i18n="p2.l1"><span class="t-es">Integré un sistema end-to-end de monitorización remota de salud, capturando constantes vitales mediante sensores analógicos BITalino vía Bluetooth y procesando la señal localmente en una Raspberry Pi 4 utilizando Python (numpy, biosppy.signals).</span><span class="t-en" lang="en">Integrated an end-to-end remote health monitoring system, capturing vital signs with BITalino analog sensors over Bluetooth and processing the signal locally on a Raspberry Pi 4 using Python (numpy, biosppy.signals).</span><span class="t-ca" lang="ca">Vaig integrar un sistema end-to-end de monitoratge remot de salut, capturant constants vitals amb sensors analògics BITalino via Bluetooth i processant el senyal localment en una Raspberry Pi 4 amb Python (numpy, biosppy.signals).</span></li>
-          <li data-i18n="p2.l2"><span class="t-es">Configuré integralmente el enlace de comunicación LPWA interconectando la Raspberry Pi por UART con un Arduino MKR 1310, empleando un gateway LoRaWAN para la transmisión de datos JSON a larga distancia hacia The Things Network (TTN).</span><span class="t-en" lang="en">Fully configured the LPWA communication link by connecting the Raspberry Pi over UART to an Arduino MKR 1310, using a LoRaWAN gateway to transmit JSON data over long range to The Things Network (TTN).</span><span class="t-ca" lang="ca">Vaig configurar íntegrament l’enllaç de comunicació LPWA interconnectant la Raspberry Pi per UART amb un Arduino MKR 1310, amb un gateway LoRaWAN per a la transmissió de dades JSON a llarga distància cap a The Things Network (TTN).</span></li>
-          <li data-i18n="p2.l3"><span class="t-es">Desarrollé el flujo completo de recepción, almacenamiento y procesamiento de datos mediante Node-RED, MQTT y PostgreSQL (Supabase), incluyendo la programación de un frontend clínico interactivo en Next.js y Recharts para la visualización de la información.</span><span class="t-en" lang="en">Developed the complete data reception, storage and processing pipeline with Node-RED, MQTT and PostgreSQL (Supabase), including an interactive clinical frontend built with Next.js and Recharts for data visualization.</span><span class="t-ca" lang="ca">Vaig desenvolupar el flux complet de recepció, emmagatzematge i processament de dades amb Node-RED, MQTT i PostgreSQL (Supabase), incloent-hi la programació d’un frontend clínic interactiu en Next.js i Recharts per a la visualització de la informació.</span></li>
+          <li data-i18n="p2.l1"><span class="t-es">Captura de constantes vitales con sensores BITalino (Bluetooth) y procesado en una Raspberry Pi 4 con Python.</span><span class="t-en" lang="en">Vital signs captured with BITalino sensors (Bluetooth) and processed on a Raspberry Pi 4 with Python.</span><span class="t-ca" lang="ca">Captura de constants vitals amb sensors BITalino (Bluetooth) i processament en una Raspberry Pi 4 amb Python.</span></li>
+          <li data-i18n="p2.l2"><span class="t-es">Envío a The Things Network con un Arduino MKR 1310 y un gateway LoRaWAN.</span><span class="t-en" lang="en">Sent to The Things Network with an Arduino MKR 1310 and a LoRaWAN gateway.</span><span class="t-ca" lang="ca">Enviament a The Things Network amb un Arduino MKR 1310 i un gateway LoRaWAN.</span></li>
+          <li data-i18n="p2.l3"><span class="t-es">Recepción y almacenamiento con Node-RED, MQTT y PostgreSQL, y panel clínico en Next.js.</span><span class="t-en" lang="en">Reception and storage with Node-RED, MQTT and PostgreSQL, plus a clinical dashboard in Next.js.</span><span class="t-ca" lang="ca">Recepció i emmagatzematge amb Node-RED, MQTT i PostgreSQL, i panell clínic en Next.js.</span></li>
         </ul>
         <a class="proj-link" href="https://github.com/dasuarezang/VitalLinkIoTProject" target="_blank" rel="noopener"><i class="ic ic-github-logo"></i><span class="t-es">Ver el código en GitHub</span><span class="t-en" lang="en">View the code on GitHub</span><span class="t-ca" lang="ca">Veure el codi a GitHub</span><i class="ic ic-arrow-up-right"></i></a>
       </details>
@@ -2503,6 +2523,299 @@
         go(prev !== undefined && y - prev <= window.innerHeight + 4 ? prev : y - step);
       }
     });
+  })();
+
+  // Fondo de la portada: shader "Silk" (21st.dev, "Blue Motion" de @ash_de90ff1a), WebGL1 sin librerias.
+  // Se para con la pestana oculta o la portada fuera de vista; con "reducir movimiento" es una imagen fija.
+  (function () {
+    const hero = document.getElementById('top');
+    const cv = document.querySelector('.hero-silk');
+    const gl = cv && cv.getContext('webgl', { antialias: false, depth: false, powerPreference: 'low-power' });
+    if (!gl) return;
+    const FRAG = `#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+uniform vec3 u_colors[8];
+uniform vec4 u_scene;
+uniform vec4 u_shape;
+uniform vec4 u_surface;
+uniform vec4 u_finish;
+uniform vec4 u_transform;
+uniform vec4 u_space;
+uniform vec4 u_cursor;
+#define u_resolution u_scene.xy
+#define u_time u_scene.z
+#define u_colorCount u_scene.w
+#define u_scale u_shape.x
+#define u_intensity u_shape.y
+#define u_paramA u_shape.z
+#define u_warp u_shape.w
+#define u_detail u_surface.x
+#define u_contrast u_surface.y
+#define u_brightness u_surface.z
+#define u_saturation u_surface.w
+#define u_hue u_finish.x
+#define u_vignette u_finish.y
+#define u_blur u_finish.z
+#define u_grain u_finish.w
+#ifdef GL_FRAGMENT_PRECISION_HIGH
+#define u_seed u_transform.x
+#else
+#define u_seed mod(u_transform.x, 31.0)
+#endif
+#define u_rotate u_transform.y
+#define u_drift u_transform.z
+#define u_oklab u_transform.w
+#define u_offset u_space.xy
+#define u_mouse u_space.zw
+#define u_cursorPresence u_cursor.x
+#define u_cursorEffect u_cursor.y
+#define u_cursorStrength u_cursor.z
+#define u_cursorRadius u_cursor.w
+float hash21(vec2 p) {
+#ifndef GL_FRAGMENT_PRECISION_HIGH
+  p = mod(p, 31.0);
+#endif
+  p = fract(p * vec2(234.34, 435.345));
+  p += dot(p, p + 34.23);
+  return fract(p.x * p.y);
+}
+float grainHash(vec2 p) {
+  vec3 p3 = fract(vec3(p.xyx) * 0.1031);
+  p3 += dot(p3, p3.yzx + 33.33);
+  return fract((p3.x + p3.y) * p3.z);
+}
+vec2 hash22(vec2 p) {
+#ifndef GL_FRAGMENT_PRECISION_HIGH
+  p = mod(p, 31.0);
+#endif
+  float n = sin(dot(p, vec2(41.0, 289.0)));
+  return fract(vec2(15731.743, 7892.321) * n);
+}
+float noise(vec2 p) {
+  vec2 i = floor(p);
+  vec2 f = fract(p);
+  vec2 u = f * f * (3.0 - 2.0 * f);
+  return mix(
+    mix(hash21(i), hash21(i + vec2(1.0, 0.0)), u.x),
+    mix(hash21(i + vec2(0.0, 1.0)), hash21(i + vec2(1.0, 1.0)), u.x),
+    u.y);
+}
+float fbm(vec2 p) {
+  float v = 0.0;
+  float a = 0.5;
+  for (int i = 0; i < 5; i++) {
+    v += a * noise(p);
+    p = p * 2.03 + vec2(17.0, 9.2);
+    a *= 0.5;
+  }
+  return v;
+}
+vec3 srgbToLinear(vec3 c) {
+  return mix(c / 12.92, pow((c + 0.055) / 1.055, vec3(2.4)),
+    step(0.04045, c));
+}
+vec3 linearToSrgb(vec3 c) {
+  return mix(c * 12.92, 1.055 * pow(max(c, vec3(0.0)), vec3(1.0 / 2.4)) - 0.055,
+    step(0.0031308, c));
+}
+vec3 linToOklab(vec3 c) {
+  float l = 0.4122214708 * c.r + 0.5363325363 * c.g + 0.0514459929 * c.b;
+  float m = 0.2119034982 * c.r + 0.6806995451 * c.g + 0.1073969566 * c.b;
+  float s = 0.0883024619 * c.r + 0.2817188376 * c.g + 0.6299787005 * c.b;
+  l = pow(max(l, 0.0), 1.0 / 3.0);
+  m = pow(max(m, 0.0), 1.0 / 3.0);
+  s = pow(max(s, 0.0), 1.0 / 3.0);
+  return vec3(
+    0.2104542553 * l + 0.7936177850 * m - 0.0040720468 * s,
+    1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s,
+    0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s);
+}
+vec3 oklabToLin(vec3 c) {
+  float l = c.x + 0.3963377774 * c.y + 0.2158037573 * c.z;
+  float m = c.x - 0.1055613458 * c.y - 0.0638541728 * c.z;
+  float s = c.x - 0.0894841775 * c.y - 1.2914855480 * c.z;
+  l = l * l * l; m = m * m * m; s = s * s * s;
+  return vec3(
+    4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
+    -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
+    -0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s);
+}
+vec3 mixColour(vec3 a, vec3 b, float t) {
+  if (u_oklab > 0.5) {
+    vec3 la = linToOklab(srgbToLinear(a));
+    vec3 lb = linToOklab(srgbToLinear(b));
+    return clamp(linearToSrgb(oklabToLin(mix(la, lb, t))), 0.0, 1.0);
+  }
+  return mix(a, b, t);
+}
+vec3 palette(float x) {
+  float n = max(u_colorCount - 1.0, 1.0);
+  float f = clamp(x, 0.0, 1.0) * n;
+  vec3 col = u_colors[0];
+  for (int i = 0; i < 7; i++) {
+    if (float(i) < n)
+      col = mixColour(col, u_colors[i + 1],
+        smoothstep(0.0, 1.0, clamp(f - float(i), 0.0, 1.0)));
+  }
+  return col;
+}
+vec3 hueRotate(vec3 col, float a) {
+  const mat3 toYIQ = mat3(0.299, 0.596, 0.211,
+                          0.587, -0.274, -0.523,
+                          0.114, -0.322, 0.312);
+  const mat3 toRGB = mat3(1.0, 1.0, 1.0,
+                          0.956, -0.272, -1.106,
+                          0.621, -0.647, 1.703);
+  vec3 yiq = toYIQ * col;
+  float ca = cos(a), sa = sin(a);
+  yiq = vec3(yiq.x, yiq.y * ca - yiq.z * sa, yiq.y * sa + yiq.z * ca);
+  return toRGB * yiq;
+}
+vec3 shade(vec2 uv, vec2 p, float t) {
+  vec2 q = p * 1.6;
+  float amp = 0.25 + u_intensity * 0.85;
+  for (float i = 1.0; i < 5.0; i += 1.0) {
+    q.x += amp / i * cos(i * 2.4 * q.y + t * 0.8 + u_seed);
+    q.y += amp / i * cos(i * 1.7 * q.x + t * 0.6);
+  }
+  return palette(0.5 + 0.5 * sin(q.x + q.y));
+}
+void main() {
+  vec2 uv = gl_FragCoord.xy / u_resolution.xy;
+  vec2 screenUv = uv;
+  vec2 p = (gl_FragCoord.xy - 0.5 * u_resolution.xy)
+    / min(u_resolution.x, u_resolution.y);
+  float cursorMask = 0.0;
+  if (u_cursorPresence > 0.001) {
+    vec2 cursor = (0.5 * u_mouse * u_resolution.xy)
+      / min(u_resolution.x, u_resolution.y);
+    vec2 cursorDelta = p - cursor;
+    if (u_cursorEffect < 0.5) {
+      p += cursor * u_cursorPresence * u_cursorStrength * 0.55;
+    } else {
+      float cursorDistance = length(cursorDelta);
+      vec2 cursorDirection = cursorDelta / max(cursorDistance, 0.0001);
+      cursorMask = u_cursorPresence
+        * (1.0 - smoothstep(0.0, u_cursorRadius, cursorDistance));
+      if (u_cursorEffect < 1.5) {
+        p -= cursorDirection * cursorMask * u_cursorStrength * 0.24;
+      } else if (u_cursorEffect < 2.5) {
+        float cursorAngle = cursorMask * u_cursorStrength * 2.2;
+        float cc = cos(cursorAngle), cs = sin(cursorAngle);
+        p = cursor + mat2(cc, -cs, cs, cc) * cursorDelta;
+      } else if (u_cursorEffect < 3.5) {
+        float ripple = sin(
+          cursorDistance / max(u_cursorRadius, 0.001) * 18.0 - u_time * 5.0);
+        p -= cursorDirection * ripple * cursorMask * u_cursorStrength * 0.07;
+      }
+    }
+  }
+  uv = p * min(u_resolution.x, u_resolution.y) / u_resolution.xy + 0.5;
+  p *= u_scale;
+  if (abs(u_rotate) > 0.0001) {
+    float cr = cos(u_rotate), sr = sin(u_rotate);
+    p = mat2(cr, -sr, sr, cr) * p;
+  }
+  p += u_offset;
+  if (u_drift > 0.0001)
+    p += u_drift * vec2(sin(u_time * 0.31), cos(u_time * 0.23));
+  if (u_warp > 0.0) {
+    p += u_warp * (vec2(
+      fbm(p * u_detail + u_seed),
+      fbm(p * u_detail + vec2(5.2, 1.3))) - 0.5);
+  }
+  vec3 col;
+  if (u_blur > 0.0) {
+    float e = u_blur;
+    float pe = e * u_scale;
+    vec2 uvE = vec2(e) * min(u_resolution.x, u_resolution.y) / u_resolution.xy;
+    col  = shade(uv, p, u_time) * 0.36;
+    col += shade(uv + vec2(uvE.x, 0.0), p + vec2(pe, 0.0), u_time) * 0.16;
+    col += shade(uv - vec2(uvE.x, 0.0), p - vec2(pe, 0.0), u_time) * 0.16;
+    col += shade(uv + vec2(0.0, uvE.y), p + vec2(0.0, pe), u_time) * 0.16;
+    col += shade(uv - vec2(0.0, uvE.y), p - vec2(0.0, pe), u_time) * 0.16;
+  } else {
+    col = shade(uv, p, u_time);
+  }
+  if (abs(u_contrast - 1.0) > 0.0001)
+    col = (col - 0.5) * u_contrast + 0.5;
+  if (abs(u_saturation - 1.0) > 0.0001) {
+    float luma = dot(col, vec3(0.299, 0.587, 0.114));
+    col = mix(vec3(luma), col, u_saturation);
+  }
+  if (abs(u_hue) > 0.0001)
+    col = hueRotate(col, u_hue);
+  if (abs(u_brightness) > 0.0001)
+    col += u_brightness;
+  if (u_vignette > 0.0001) {
+    float vd = length(screenUv - 0.5) * 1.41421356;
+    col *= 1.0 - u_vignette * smoothstep(0.35, 1.0, vd);
+  }
+  if (u_cursorPresence > 0.001 && u_cursorEffect > 3.5)
+    col += (vec3(0.18) + col * 0.12) * cursorMask * u_cursorStrength;
+  if (u_grain > 0.0001)
+    col += (grainHash(
+      gl_FragCoord.xy + vec2(u_seed * 17.0, u_seed * 31.0)) - 0.5) * u_grain;
+  gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
+}`;
+    const sh = (type, src) => { const o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return o; };
+    const prog = gl.createProgram();
+    gl.attachShader(prog, sh(gl.VERTEX_SHADER, 'attribute vec2 a;void main(){gl_Position=vec4(a,0.0,1.0);}'));
+    gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FRAG));
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
+    gl.useProgram(prog);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    const a = gl.getAttribLocation(prog, 'a');
+    gl.enableVertexAttribArray(a);
+    gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
+    const u = name => gl.getUniformLocation(prog, name);
+    gl.uniform3fv(u('u_colors[0]'), [0.020, 0.027, 0.047, 0.051, 0.122, 0.310, 0.145, 0.388, 0.922, 0.376, 0.647, 0.980]);
+    gl.uniform4f(u('u_shape'), 0.92, 0.00, 0.00, 0.60);
+    gl.uniform4f(u('u_surface'), 2.72, 1.14, 0.0, 1.0);
+    gl.uniform4f(u('u_finish'), 0.00, 0.00, 0.040, 0.09);
+    gl.uniform4f(u('u_transform'), 1.0, 0.89, 0.05, 0.0);
+    const uScene = u('u_scene'), uSpace = u('u_space'), uCursor = u('u_cursor');
+
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let raf = 0, last = 0, time = 0, visible = true, lost = false;
+    function draw() {
+      gl.uniform4f(uScene, cv.width, cv.height, time * 1.3, 4.0);
+      gl.uniform4f(uSpace, 0.39, -0.56, 0.0, 0.0);
+      gl.uniform4f(uCursor, 0.0, 1.0, 0.19, 0.12);   // presencia 0: el raton no mueve el fondo
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    }
+    function frame(now) {
+      raf = requestAnimationFrame(frame);
+      const dt = now - last;
+      if (dt < 30) return;              // 30 imagenes por segundo bastan para un movimiento tan lento
+      last = now; time += Math.min(dt, 100) / 1000;
+      draw();
+    }
+    function sync() {
+      const run = visible && !document.hidden && !calm.matches && !lost;
+      if (run && !raf) raf = requestAnimationFrame(frame);
+      else if (!run && raf) { cancelAnimationFrame(raf); raf = 0; }
+    }
+    function size() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = Math.round(hero.clientWidth * dpr), h = Math.round(hero.clientHeight * dpr);
+      if (!w || !h || (w === cv.width && h === cv.height)) return;
+      cv.width = w; cv.height = h; gl.viewport(0, 0, w, h);
+      draw();
+    }
+    cv.addEventListener('webglcontextlost', () => { lost = true; hero.classList.remove('silk'); sync(); });
+    document.addEventListener('visibilitychange', sync);
+    if (calm.addEventListener) calm.addEventListener('change', sync);
+    if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { visible = e.isIntersecting; sync(); }).observe(hero);
+    if ('ResizeObserver' in window) new ResizeObserver(size).observe(hero); else window.addEventListener('resize', size);
+    size();
+    hero.classList.add('silk');
+    sync();
   })();
 
   // Volver arriba: visible cuando el hero sale de la pantalla

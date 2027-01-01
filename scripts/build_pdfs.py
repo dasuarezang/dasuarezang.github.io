@@ -23,54 +23,12 @@ MAX_PAGES = 2
 
 # Proyectos que van desarrollados, en este orden (id de la tarjeta en la web). El resto sale en una línea.
 FEATURED = ['proyecto-6', 'proyecto-7', 'proyecto-1', 'proyecto-2']
-# En el PDF cada proyecto principal va resumido (en la web están completos). Si cambia uno, revisar su resumen aquí.
-SUMMARIES = {
-    'proyecto-6': {
-        'title': {'es': 'Kreix: finanzas personales offline y cifradas', 'en': 'Kreix: offline, encrypted personal finance',
-                  'ca': 'Kreix: finances personals offline i xifrades'},
-        'es': ['Aplicación de finanzas y cartera de inversión para Windows (Python, PySide6) que funciona sin conexión: importa extractos CSV y Excel sin duplicar movimientos y calcula patrimonio, ahorro, TIR y TWR.',
-               'Datos protegidos con cifrado AES y clave derivada con PBKDF2; más de 650 pruebas automáticas, tres idiomas e instalador para Windows.',
-               'Versión móvil como PWA, ejecutando el mismo código Python con Pyodide; los datos se traspasan con un QR animado, sin red.'],
-        'en': ['Finance and investment portfolio app for Windows (Python, PySide6) that works offline: imports CSV and Excel statements without duplicates and computes net worth, savings, IRR and TWR.',
-               'Data protected with AES encryption and a PBKDF2-derived key; more than 650 automated tests, three languages and a Windows installer.',
-               'Mobile version as a PWA, running the same Python code with Pyodide; data is transferred with an animated QR code, no network.'],
-        'ca': ["Aplicació de finances i cartera d'inversió per a Windows (Python, PySide6) que funciona sense connexió: importa extractes CSV i Excel sense duplicar moviments i calcula patrimoni, estalvi, TIR i TWR.",
-               'Dades protegides amb xifratge AES i clau derivada amb PBKDF2; més de 650 proves automàtiques, tres idiomes i instal·lador per a Windows.',
-               'Versió mòbil com a PWA, executant el mateix codi Python amb Pyodide; les dades es traspassen amb un QR animat, sense xarxa.']},
-    'proyecto-7': {
-        'title': {'es': 'MORFEO: pruebas de estrés con tráfico real',
-                  'en': 'MORFEO: stress testing with real traffic',
-                  'ca': "MORFEO: proves d'estrès amb trànsit real"},
-        'es': ['Reto real de ITnow (PAE UPC), en un equipo de 8: un motor que analiza el .jar y los logs de una aplicación Java y genera planes de prueba de JMeter que reproducen el uso de sus clientes a cualquier escala.',
-               'La aplicación se ejecuta aislada en Kubernetes, se sigue en Grafana y se obtiene un veredicto con el punto de rotura y los endpoints más débiles.',
-               'Construí la API bancaria de referencia (Java 21, Spring Boot 3, PostgreSQL con réplicas), el simulador de usuarios y la recogida de logs.'],
-        'en': ["Real ITnow challenge (UPC PAE), in a team of 8: an engine that analyses a Java application's .jar and logs and generates JMeter test plans that reproduce its customers' usage at any scale.",
-               'The application runs isolated in Kubernetes, is monitored in Grafana and gets a verdict with its breaking point and weakest endpoints.',
-               'I built the reference banking API (Java 21, Spring Boot 3, replicated PostgreSQL), the user simulator and the log collection.'],
-        'ca': ["Repte real d'ITnow (PAE UPC), en un equip de 8: un motor que analitza el .jar i els logs d'una aplicació Java i genera plans de prova de JMeter que reprodueixen l'ús dels seus clients a qualsevol escala.",
-               "L'aplicació s'executa aïllada a Kubernetes, se segueix a Grafana i s'obté un veredicte amb el punt de trencament i els endpoints més febles.",
-               "Vaig construir l'API bancària de referència (Java 21, Spring Boot 3, PostgreSQL amb rèpliques), el simulador d'usuaris i la recollida de logs."]},
-    'proyecto-1': {
-        'title': {'es': 'Red P2P para distribuir tareas pesadas', 'en': 'P2P network to distribute heavy tasks',
-                  'ca': 'Xarxa P2P per distribuir tasques pesades'},
-        'es': ['Lideré el desarrollo en la HackUPC de una red P2P que reparte cargas de cómputo intensivas (LLMs) entre varios nodos.',
-               'Implementé la red con JavaScript, HyperSwarm y SmolLM2, y diseñé la interfaz de control en HTML.'],
-        'en': ['Led the development at HackUPC of a P2P network that shares compute-heavy workloads (LLMs) across nodes.',
-               'Implemented the network with JavaScript, HyperSwarm and SmolLM2, and designed the HTML control interface.'],
-        'ca': ['Vaig liderar a la HackUPC el desenvolupament d’una xarxa P2P que reparteix càrregues de còmput intensives (LLMs) entre nodes.',
-               'Vaig implementar la xarxa amb JavaScript, HyperSwarm i SmolLM2, i vaig dissenyar la interfície de control en HTML.']},
-    'proyecto-2': {
-        'title': {'es': 'VitalLink: monitorización de salud con LoRaWAN', 'en': 'VitalLink: health monitoring over LoRaWAN',
-                  'ca': 'VitalLink: monitoratge de salut amb LoRaWAN'},
-        'es': ['Captura de constantes vitales con sensores BITalino (Bluetooth) y procesado en una Raspberry Pi 4 con Python.',
-               'Envío a The Things Network con un Arduino MKR 1310 y un gateway LoRaWAN.',
-               'Recepción y almacenamiento con Node-RED, MQTT y PostgreSQL, y panel clínico en Next.js.'],
-        'en': ['Vital signs captured with BITalino sensors (Bluetooth) and processed on a Raspberry Pi 4 with Python.',
-               'Sent to The Things Network with an Arduino MKR 1310 and a LoRaWAN gateway.',
-               'Reception and storage with Node-RED, MQTT and PostgreSQL, plus a clinical dashboard in Next.js.'],
-        'ca': ['Captura de constants vitals amb sensors BITalino (Bluetooth) i processament en una Raspberry Pi 4 amb Python.',
-               'Enviament a The Things Network amb un Arduino MKR 1310 i un gateway LoRaWAN.',
-               'Recepció i emmagatzematge amb Node-RED, MQTT i PostgreSQL, i panell clínic en Next.js.']},
+# Titulos cortos para el PDF (los puntos salen tal cual de la web)
+SHORT_TITLES = {
+    'proyecto-6': {'es': 'Kreix: finanzas personales offline y cifradas', 'en': 'Kreix: offline, encrypted personal finance', 'ca': 'Kreix: finances personals offline i xifrades'},
+    'proyecto-7': {'es': 'MORFEO: pruebas de estrés con tráfico real', 'en': 'MORFEO: stress testing with real traffic', 'ca': "MORFEO: proves d'estrès amb trànsit real"},
+    'proyecto-1': {'es': 'Red P2P para distribuir tareas pesadas', 'en': 'P2P network to distribute heavy tasks', 'ca': 'Xarxa P2P per distribuir tasques pesades'},
+    'proyecto-2': {'es': 'VitalLink: monitorización de salud con LoRaWAN', 'en': 'VitalLink: health monitoring over LoRaWAN', 'ca': 'VitalLink: monitoratge de salut amb LoRaWAN'},
 }
 OTHERS_TITLE = {'es': 'Otros proyectos', 'en': 'Other projects', 'ca': 'Altres projectes'}
 
@@ -215,9 +173,8 @@ def render(d, lang):
     for pid in FEATURED:
         p = by_id[pid]
         repo = ' <a class="link" href="%s">[GitHub]</a>' % e(p['repo']) if p['repo'] else ''
-        short = SUMMARIES[pid]
-        proj += ('<div class="entry">' + row('<b>%s</b>%s' % (e(short['title'][lang]), repo), p['date']) +
-                 bullets(short[lang]) + '</div>')
+        proj += ('<div class="entry">' + row('<b>%s</b>%s' % (e(SHORT_TITLES[pid][lang]), repo), p['date']) +
+                 bullets(p['points']) + '</div>')
     others = ''.join('<li>%s (%s)</li>' % (
         '<a class="link" href="%s">%s</a>' % (e(p['repo']), e(p['title'])) if p['repo'] else e(p['title']), e(p['date']))
         for p in d['projects'] if p['id'] not in FEATURED)
