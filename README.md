@@ -1,4 +1,4 @@
-# >_ DSA · Daniel Suárez Angosto
+# >_ DSA - Daniel Suárez Angosto
 
 CV web personal: estudiante de último año de **Ingeniería de Tecnologías y Servicios de Telecomunicación** (especialidad Telemática) en la ETSETB UPC y futuro **Network Engineer**.
 
@@ -17,7 +17,7 @@ Ver online: https://dasuarezang.github.io/
 - **Terminal escondida.** Se abre con la tecla `º` (o `` ` ``) o con el botón del pie. Responde con el propio contenido del CV: `whoami`, `about`, `education`, `experience`, `traceroute`, `projects`, `skills`, `certs`, `contact`, `email`, `cv`, `ping`, `lang es|en|ca`, entre otros. En pantallas táctiles se usa con botones, sin abrir el teclado.
 - **Diseño adaptable.** Probado de 280 px (móvil plegable) a 4K, en vertical y en horizontal, con los motores de Chrome, Safari y Firefox y sin scroll horizontal. Con el móvil en horizontal, el menú se reparte en dos columnas.
 - **Modo oscuro automático** según el ajuste del sistema.
-- **PDF descargable.** El botón del pie, que muestra el nombre del archivo y sus páginas (`cv-daniel-suarez-es.pdf - 2 págs`), baja un PDF ya generado en el idioma activo (`cv-daniel-suarez-es.pdf`, `-en.pdf` y `-ca.pdf`): un CV limpio en blanco de 2 páginas A4 con todas las secciones y los proyectos desplegados. El menú del móvil también lo tiene, debajo de los tres contactos y con su mismo ancho. El PDF no lleva transparencias (iconos coloreados y foto aplanada), para que ningún visor pinte recuadros negros. También se puede usar *Imprimir → Guardar como PDF*.
+- **PDF descargable.** El botón del pie, que muestra el nombre del archivo y sus páginas (`cv-daniel-suarez-es.pdf - 2 págs`), baja un PDF ya generado en el idioma activo (`cv-daniel-suarez-es.pdf`, `-en.pdf` y `-ca.pdf`): un CV de 2 páginas A4 con estilo LaTeX (tipografía Latin Modern), con los textos de la web, los cuatro proyectos principales resumidos y el resto en una línea. El menú del móvil también lo tiene, debajo de los tres contactos y con su mismo ancho. *Imprimir → Guardar como PDF* sigue dando la versión impresa de la propia web.
 - **Accesible.** Enlace "Saltar al contenido", navegación por teclado, textos alternativos, zonas táctiles de tamaño adecuado y respeto a *reducir movimiento*. Sin errores de accesibilidad según axe en los tres idiomas, en claro y oscuro, en escritorio y móvil.
 - **Ligero y rápido.** `index.html` pesa unos 240 KB (72 KB comprimido). Las imágenes van en WebP y las fotos de los proyectos se cargan solo al llegar a ellas. Las fuentes están reducidas a los caracteres y pesos que se usan y se precargan. Medido en Chromium sin limitar la red: LCP de 1,7 a 1,9 s, CLS por debajo de 0,01 y sin errores en la consola.
 - **Listo para compartir.** Metadatos Open Graph con imagen de vista previa para LinkedIn, WhatsApp o X, datos estructurados de schema.org, sitemap, favicon propio e icono para la pantalla de inicio del móvil.
@@ -37,9 +37,9 @@ Ver online: https://dasuarezang.github.io/
 |---|---|
 | **Portada** | Nombre, frase animada tipo terminal en ES / EN / CA, red animada alrededor de la foto y contacto (correo, LinkedIn, GitHub) |
 | **Sobre mí** | Perfil profesional |
-| **Educación** | Grado en la ETSETB · UPC |
+| **Educación** | Grado en la ETSETB - UPC |
 | **Experiencia** | Traceroute con tarjetas y logos: Fòrum Telecos UPC y Real Madrid Official Store, con un extracto de la carta de recomendación |
-| **Proyectos** | Anillo 3D de tarjetas (se arrastra, o con flechas, puntos y teclado; gira solo despacio hasta que se toca o se pausa; sin JavaScript es un carrusel normal) y, debajo, el detalle completo del proyecto al frente: descripción, tecnologías y enlaces proyecto: MORFEO (pruebas de estrés con tráfico aprendido de usuarios reales, PAE UPC con ITnow), FCE Practice (web para preparar el inglés del First, con enlaces a la web y a su código; solo en la web), Kreix (finanzas personales offline y cifradas para Windows y móvil, con enlaces a su web, a su código y a la app del móvil; en el PDF, resumido), esta misma web, red P2P para LLMs (con enlace a su código en GitHub), VitalLink (monitorización remota de salud con LoRaWAN, con enlace a su código), medidor de distancia por ultrasonidos y ROUV (vehículo subacuático) |
+| **Proyectos** | Anillo 3D de tarjetas (se arrastra, o con flechas, puntos y teclado; gira solo despacio hasta que se toca o se pausa; sin JavaScript es un carrusel normal) y, debajo, el detalle completo del proyecto al frente: descripción, tecnologías y enlaces proyecto: MORFEO (pruebas de estrés con tráfico aprendido de usuarios reales, PAE UPC con ITnow), FCE Practice (web para preparar el inglés del First, con enlaces a la web y a su código), Kreix (finanzas personales offline y cifradas para Windows y móvil, con enlaces a su web, a su código y a la app del móvil), esta misma web, red P2P para LLMs (con enlace a su código en GitHub), VitalLink (monitorización remota de salud con LoRaWAN, con enlace a su código), medidor de distancia por ultrasonidos y ROUV (vehículo subacuático) |
 | **Habilidades** | Redes, lenguajes, web y bases de datos, infraestructura y sistemas operativos, e idiomas. Cada grupo es un comentario (`# REDES`) seguido de un listado en columnas, como la salida de `ls` |
 | **Certificados** | Una tarjeta por entidad (Harvard, IBM, Cisco), con enlace a la validación de cada certificado. Cada tarjeta enseña los 3 más recientes y despliega el resto con "ver más", así que la sección escala sin alargarse. En el PDF salen todos |
 
@@ -76,13 +76,13 @@ Todo texto nuevo del CV se escribe en las tres versiones (`t-es`, `t-en`, `t-ca`
 
 ## Tecnologías
 
-HTML5 · CSS3 (Grid, Flexbox, scroll-snap, `<details>`, `:has()`, `:target`, animaciones ligadas al scroll, `prefers-color-scheme`, `@media print`) · JavaScript vanilla, solo como mejora progresiva (IntersectionObserver, ResizeObserver, Clipboard API)
+HTML5 - CSS3 (Grid, Flexbox, scroll-snap, `<details>`, `:has()`, `:target`, animaciones ligadas al scroll, `prefers-color-scheme`, `@media print`) - JavaScript vanilla, solo como mejora progresiva (IntersectionObserver, ResizeObserver, Clipboard API)
 
 ## Créditos
 
 - Iconos: [Phosphor Icons](https://phosphoricons.com) (MIT)
 - Fuentes: [Geist y Geist Mono](https://vercel.com/font) y [Press Start 2P](https://fonts.google.com/specimen/Press+Start+2P) (SIL Open Font License)
-- Los logotipos de UPC · ETSETB, Fòrum Telecos UPC, Real Madrid, Harvard, IBM y Cisco pertenecen a sus respectivos propietarios y se usan solo para identificar la institución o empresa.
+- Los logotipos de UPC - ETSETB, Fòrum Telecos UPC, Real Madrid, Harvard, IBM y Cisco pertenecen a sus respectivos propietarios y se usan solo para identificar la institución o empresa.
 
 ---
 

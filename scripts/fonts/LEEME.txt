@@ -1,0 +1,3 @@
+Latin Modern Roman (lmroman10), de GUST. Licencia GUST Font License:
+https://www.gust.org.pl/projects/e-foundry/licenses
+Descargada de https://ctan.org/pkg/lm

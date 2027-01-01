@@ -22,7 +22,7 @@
 <meta property="profile:last_name" content="Suárez Angosto">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "DSA - CV Web", "alternateName": ["Daniel Suárez Angosto", "DSA CV"], "url": "https://dasuarezang.github.io/"}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Daniel Suárez Angosto", "jobTitle": "Estudiante de Ingeniería de Telecomunicación (Telemática)", "description": "CV de Daniel Suárez Angosto, estudiante de Ingeniería de Telecomunicación (Telemática) y futuro Network Engineer.", "url": "https://dasuarezang.github.io/", "image": "https://dasuarezang.github.io/og-image.jpg", "email": "mailto:daniel.suarez.angosto@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "Barcelona", "addressCountry": "ES"}, "alumniOf": {"@type": "CollegeOrUniversity", "name": "Universitat Politècnica de Catalunya (UPC) · ETSETB"}, "knowsLanguage": ["es", "ca", "en"], "knowsAbout": ["Redes", "Ciberseguridad", "IoT", "Docker", "Kubernetes", "Linux", "Python", "Java", "SQL"], "sameAs": ["https://linkedin.com/in/daniel-suarez-angosto", "https://github.com/dasuarezang"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Daniel Suárez Angosto", "jobTitle": "Estudiante de Ingeniería de Telecomunicación (Telemática)", "description": "CV de Daniel Suárez Angosto, estudiante de Ingeniería de Telecomunicación (Telemática) y futuro Network Engineer.", "url": "https://dasuarezang.github.io/", "image": "https://dasuarezang.github.io/og-image.jpg", "email": "mailto:daniel.suarez.angosto@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "Barcelona", "addressCountry": "ES"}, "alumniOf": {"@type": "CollegeOrUniversity", "name": "Universitat Politècnica de Catalunya (UPC) - ETSETB"}, "knowsLanguage": ["es", "ca", "en"], "knowsAbout": ["Redes", "Ciberseguridad", "IoT", "Docker", "Kubernetes", "Linux", "Python", "Java", "SQL"], "sameAs": ["https://linkedin.com/in/daniel-suarez-angosto", "https://github.com/dasuarezang"]}</script>
 <meta name="twitter:title" content="Daniel Suárez Angosto - Futuro Network Engineer">
 <meta name="twitter:description" content="CV de Daniel Suárez Angosto, estudiante de Ingeniería de Telecomunicación (Telemática) y futuro Network Engineer.">
 <meta name="twitter:image" content="https://dasuarezang.github.io/og-image.jpg?v=4">
@@ -1410,7 +1410,7 @@
     .proj-card.is-clone{display:none !important;}
     #proyecto-5,.proj-card[data-copy="proyecto-5"]{display:none !important;}
     #proyecto-4,.proj-card[data-copy="proyecto-4"]{display:none !important;}   /* ROUV solo en la web: deja sitio a Kreix */
-    #proyecto-8,.proj-card[data-copy="proyecto-8"]{display:none !important;}   /* FCE Practice solo en la web: el PDF se queda en 2 paginas */
+    #proyecto-8,.proj-card[data-copy="proyecto-8"]{display:none !important;}   /* FCE Practice solo en la web: el PDF impreso se queda corto */
     #proyecto-3,.proj-card[data-copy="proyecto-3"]{display:none !important;}   /* ultrasonidos solo en la web: deja sitio a MORFEO */
     #proyecto-6 li[data-i18n="p6.l2"],#proyecto-6 li[data-i18n="p6.l3"],#proyecto-6 li[data-i18n="p6.l4"],#proyecto-7 li[data-i18n="p7.l2"]{display:none;}   /* en papel, Kreix resumido: el detalle esta en su web */
     .proj-card::details-content,.cert-more::details-content{block-size:auto !important;content-visibility:visible !important;transition:none !important;}
@@ -1578,6 +1578,26 @@
     .contact-row{justify-content:flex-start;margin-top:12px;}
     .profile-img{justify-self:center;width:auto;height:min(calc((100vh - 116px) / 1.22),30vw);min-height:0;max-height:none;margin:0;}
   }
+  /* Invitacion a bajar: flechas que caen sobre la linea azul; se va al empezar a deslizar */
+  .scroll-cue{display:none;}
+  @media screen{
+    .scroll-cue{
+      position:absolute;z-index:2;left:50%;bottom:6px;transform:translateX(-50%);
+      display:flex;flex-direction:column;align-items:center;gap:2px;min-width:64px;padding:4px 10px;border-radius:6px;
+      font:500 .66rem/1.4 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.8);
+      text-shadow:0 1px 6px #05070c;transition:opacity .4s,visibility .4s,color .3s;
+    }
+    .scroll-cue:hover{color:#fff;}
+    .scroll-cue:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+    .scroll-cue.gone{opacity:0;visibility:hidden;}
+    .scroll-cue i{
+      width:10px;height:10px;margin-top:-3px;border:solid var(--accent);border-width:0 2px 2px 0;rotate:45deg;
+      filter:drop-shadow(0 0 4px rgba(96,165,250,.8));animation:cueDrop 1.6s ease-in-out infinite;
+    }
+    .scroll-cue i + i{animation-delay:.2s;}
+  }
+  @keyframes cueDrop{0%{opacity:.15;translate:0 -5px;}50%{opacity:1;}100%{opacity:.15;translate:0 5px;}}
+  @media (prefers-reduced-motion:reduce){.scroll-cue i{animation:none !important;}}
 </style>
 </head>
 <body>
@@ -1680,7 +1700,7 @@
   <div class="hero-inner">
     <div class="eyebrow"><i class="ic ic-network"></i><span data-i18n="hero.eyebrow"><span class="t-es">Ingeniería de Telecomunicación - Especialidad Telemática</span><span class="t-en" lang="en">Telecommunications Engineering - Telematics Specialization</span><span class="t-ca" lang="ca">Enginyeria de Telecomunicació - Especialitat Telemàtica</span></span></div>
     <h1>Daniel Suárez Angosto</h1>
-    <p class="typing"><span class="sr"><span class="t-es">Estudiante de Telecomunicaciones · Redes, despliegue y seguridad · Infraestructuras de red y ciberseguridad</span><span class="t-en" lang="en">Telecommunications Engineering student · Networks, deployment and security · Network infrastructure and cybersecurity</span><span class="t-ca" lang="ca">Estudiant de Telecomunicacions · Xarxes, desplegament i seguretat · Infraestructures de xarxa i ciberseguretat</span></span>
+    <p class="typing"><span class="sr"><span class="t-es">Estudiante de Telecomunicaciones - Redes, despliegue y seguridad - Infraestructuras de red y ciberseguridad</span><span class="t-en" lang="en">Telecommunications Engineering student - Networks, deployment and security - Network infrastructure and cybersecurity</span><span class="t-ca" lang="ca">Estudiant de Telecomunicacions - Xarxes, desplegament i seguretat - Infraestructures de xarxa i ciberseguretat</span></span>
       <span class="prompt" aria-hidden="true">&gt;_</span><span class="tw tw-es t-es" aria-hidden="true"><span class="tw1">Estudiante de Telecomunicaciones</span><span class="tw2">Redes, despliegue y seguridad</span><span class="tw3">Infraestructuras de red y ciberseguridad</span></span><span class="tw tw-en t-en" lang="en" aria-hidden="true"><span class="tw1">Telecommunications Engineering student</span><span class="tw2">Networks, deployment and security</span><span class="tw3">Network infrastructure and cybersecurity</span></span><span class="tw tw-ca t-ca" lang="ca" aria-hidden="true"><span class="tw1">Estudiant de Telecomunicacions</span><span class="tw2">Xarxes, desplegament i seguretat</span><span class="tw3">Infraestructures de xarxa i ciberseguretat</span></span><span class="cursor" aria-hidden="true"></span>
     </p>
     <p class="role" data-i18n="hero.role"><span class="t-es">Estudiante de cuarto año de Ingeniería de Telecomunicación (Telemática) en la ETSETB UPC, enfocado en el diseño, despliegue y seguridad de infraestructuras de red.</span><span class="t-en" lang="en">Fourth-year Telecommunications Engineering student (Telematics) at ETSETB UPC, focused on the design, deployment and security of network infrastructure.</span><span class="t-ca" lang="ca">Estudiant de quart curs d’Enginyeria de Telecomunicació (Telemàtica) a l’ETSETB UPC, centrat en el disseny, el desplegament i la seguretat d’infraestructures de xarxa.</span></p>
@@ -1692,6 +1712,7 @@
     </div>
   </div>
   <img src="assets/foto-v2.webp" fetchpriority="high" alt="Daniel Suárez Angosto" class="profile-img" width="500" height="500">
+  <a class="scroll-cue" href="#sobre-mi"><span class="t-es">desliza</span><span class="t-en" lang="en">scroll</span><span class="t-ca" lang="ca">llisca</span><i aria-hidden="true"></i><i aria-hidden="true"></i></a>
 </section>
 
 <section id="sobre-mi" class="reveal">
@@ -1712,12 +1733,12 @@
     <div class="section-head"><span class="sec-tag" aria-hidden="true"><span class="sp">$</span>cd ~/<span class="t-es">educacion</span><span class="t-en" lang="en">education</span><span class="t-ca" lang="ca">formacio</span></span><h2 data-i18n="edu.title"><span class="t-es">Educación</span><span class="t-en" lang="en">Education</span><span class="t-ca" lang="ca">Formació</span></h2></div>
     <div class="edu-card reveal">
       <div>
-        <img class="edu-logo" src="assets/etsetb.webp" decoding="async" alt="UPC · ETSETB (telecos BCN)" width="128" height="48">
+        <img class="edu-logo" src="assets/etsetb.webp" decoding="async" alt="UPC - ETSETB (telecos BCN)" width="128" height="48">
         <h3 data-i18n="edu.degree"><span class="t-es">Grado en Ingeniería de Tecnologías y Servicios de Telecomunicación</span><span class="t-en" lang="en">Bachelor's Degree in Telecommunications Technologies and Services Engineering</span><span class="t-ca" lang="ca">Grau en Enginyeria de Tecnologies i Serveis de Telecomunicació</span></h3>
-        <div class="school">UPC · ETSETB</div>
+        <div class="school">UPC - ETSETB</div>
         <div class="mention" data-i18n="edu.mention"><span class="t-es">Mención: Especialización en Sistemas Telemáticos</span><span class="t-en" lang="en">Minor: Specialization in Telematic Systems</span><span class="t-ca" lang="ca">Menció: Especialització en Sistemes Telemàtics</span></div>
       </div>
-      <div class="period" data-i18n="edu.period"><span class="t-es">Septiembre 2023 — Junio 2027</span><span class="t-en" lang="en">September 2023 — June 2027</span><span class="t-ca" lang="ca">Setembre 2023 — Juny 2027</span></div>
+      <div class="period" data-i18n="edu.period"><span class="t-es">Septiembre 2023 - Junio 2027</span><span class="t-en" lang="en">September 2023 - June 2027</span><span class="t-ca" lang="ca">Setembre 2023 - Juny 2027</span></div>
     </div>
   </div>
 </section>
@@ -1730,12 +1751,12 @@
       <div class="tl-item reveal">
         <div class="tl-logo"><img src="data:image/webp;base64,UklGRv4FAABXRUJQVlA4IPIFAADQIACdASqAAIAAPjEYikOiIaESyu0MIAMEsoA4Giz/5z7k8wIf7tJ+hfwD8nO3V4kH6gddnzAboB+pH/07GL0Cv2K9KD9uvg7/cz9gPa0zSD+xdnv+asi/01/PcLMoHAY/nf+042GgB+V/PB/6v8H55fof/s/4z4CP119Kb2UfsB7EH6uE1mMPeo7o1eXKT6rOD+kaJA3nFItP+nWtDxJrCgzxC7MnTiUucz+vzT2VRvn2200h9wXmPP2Vtg5RkETfSZJbtt1iZv5CG9xt24E4zMfCsvlVXTwV7YDhACAYHv3D9AKWuOkH0E41fvHfvOzNB1Sc4UkVV7q74NHZapzvPp40LSD5RUGFJPmoEKbQAP7+tCFuuaAhYi31IxXmwF/82/vzL426H3hVOI/daO+64xx2vJnvtH92WqbYyLz6ENjZ/Og6wUyf6TBERvxQp2vff8zt5v2Ba/YmC+i4oXxbLsaHaAHexav6PoEGAn3ZA48pnt67Z0UWTQfHr4HaNEtc1c3BlYSEDEdwn4GjEtBdrYVxH68ae97UUiE8LlWWwEa/ke4aG1nwF/4Geu0JwnlyBqxskrzoULKksJ4STL63eNaK7UgyUIPOuswrt/Y12gpVL5ChkNrDQ1dZ6eF/SfLrU6y3r12STtHqd/SJcJPv4kkTkY0N36/w8xQYF4mNt2EF5nG0qFi4XLt5GMKdetqY+dhx0UNYItoYmeYEMBJ6dIlCu0FA/zUOp3o2XBEcRBeyLu5jlU0Cv5L4V+Ya45q6fXsMGZlZpMKAF7RHMi38J2nyv+6AEcjObwkFiHFMu9EUobMe7dhbpa9z2kWT8Ryz4f4C3PDkEEobDN4WHb28EgKUPvj/bT4UCVqG3DKsQ+4rJhtbxEPsLMx2JVVz4Y03Aw9o6DZOFenqFmDSKLYHBb/9oi5Q0zQR/Zgnb/rlv/kQ6+H7RU0Ll5Z1bC/11Yxqf5Weu0U/MS20/Y2SBcP32OXrxM/suJC9MIHCD15iYW0n+D8OQ+maKsOS+WsuDlD3GEtKOnR1EYFW4rxVoOFjWX1AjyVSjlY5jsRl7qdTAmvO5Atw8OBn//j1v1oB1x62CzkQOOH/9aIvyNNkMMtYlfwLr4RIXSElOmBgJoP4/drCttDMXzEaLPFcaldg1xqWx86BKXU8kYUoNGESUMd49NbrhEA9hojPwMAWsVjV+HOFi2T3Novd5ewvaMcwMEV8NRlf0L6UTKKOzp/9yj/6Ycdaef7VdkPJvboVm78JYFyucn5VNlcCTeqQqMP/td4ZWmZxPx+cdFToBALAD+3hV/pj20vlKvZSjNs2cH6OHD5qBQIm6J2Rmrv9/AzuZVl9r+18LTPO5IOpEN3IBe8ODKbx6dqu5R+PgdkMip9dNGa/T3VL2ERLNlCfIYGNJCPxuPIW31b9AmlK4i/+cZQm7pesdP6kWhpj4jCX8yb2Pxc2pdP5TsiDzM9mRCxwgBTJnf2d8us152EwgGC+y53wsvp0cqrC51+ujS3u0AbwP2sUNQhF+Ee38Z+V2bZdpjkttoFaqigA5aXHl8u+2gYcPLAVBPskJpdzy2SltLF3TSzTrJqTnBYy5jxaogpqISJQsI5J+GUX2KRbIHjDP/6BtLB2jEbvofTOL2uv/8LB4OWTmqRv6Eb+oa9ZC8+cYtqoF6AHM/y+cqGMs52TQJos6RySmPI1iDIfHG+3/olWn8FuIP+DH8CFH3Td/wv9mV5X41sMi9neD0RbmTWRENl+wqn/1oD+T0+pBKQAZ5hAVM4swJ+qhYaadNRlMSsmYHLOwEYod3CIdUNhSUn3rcudlVR1ImJBFBXY8e0h0OeHKh5agG80UuoC1Aw2p/uV3ga0LJhvdqRmP6v3CORUUx5EKx2SqwuZIJm45jSjUsBeZ/xzxE2o+CcMZ1iukQETyLQ0x8Qoo5dZfcGcXnr4n6lROdocs/o+Wh/zHyHZyxBqavbYXaKrA2vt4CX9mz/g23LwjSXAALMxHp/R0RGvKIL4rrT8/FJRu7RgKgivEUI0AAAA" alt="Fòrum Telecos UPC" width="36" height="36"></div>
         <span class="tl-hop" aria-hidden="true">hop 02</span>
-        <div class="tl-head"><h3 data-i18n="exp1.company">Fòrum Telecos UPC</h3><span class="period" data-i18n="exp1.period"><span class="t-es">Octubre 2025 — Actualidad</span><span class="t-en" lang="en">October 2025 — Present</span><span class="t-ca" lang="ca">Octubre 2025 — Actualitat</span></span></div>
+        <div class="tl-head"><h3 data-i18n="exp1.company">Fòrum Telecos UPC</h3><span class="period" data-i18n="exp1.period"><span class="t-es">Octubre 2025 - Actualidad</span><span class="t-en" lang="en">October 2025 - Present</span><span class="t-ca" lang="ca">Octubre 2025 - Actualitat</span></span></div>
         <div class="tl-role tl-loc"><i class="ic ic-map-pin" aria-hidden="true"></i><span data-i18n="exp1.loc"><span class="t-es">Barcelona, Cataluña, España</span><span class="t-en" lang="en">Barcelona, Catalonia, Spain</span><span class="t-ca" lang="ca">Barcelona, Catalunya, Espanya</span></span></div>
         <ol class="tl-roles">
           <li class="tl-r">
             <h4 data-i18n="exp1.role"><span class="t-es">Vicepresidente de Comunicaciones Institucionales</span><span class="t-en" lang="en">Vice President of Institutional Communications</span><span class="t-ca" lang="ca">Vicepresident de Comunicacions Institucionals</span></h4>
-            <div class="r-meta"><span class="r-period" data-i18n="exp1.rperiod"><span class="t-es">Marzo 2026 — Actualidad</span><span class="t-en" lang="en">March 2026 — Present</span><span class="t-ca" lang="ca">Març 2026 — Actualitat</span></span></div>
+            <div class="r-meta"><span class="r-period" data-i18n="exp1.rperiod"><span class="t-es">Marzo 2026 - Actualidad</span><span class="t-en" lang="en">March 2026 - Present</span><span class="t-ca" lang="ca">Març 2026 - Actualitat</span></span></div>
             <ul>
               <li data-i18n="exp1.l3"><span class="t-es">Lidero el equipo de relaciones externas: contacto con empresas colaboradoras e instituciones, y seguimiento de los objetivos.</span><span class="t-en" lang="en">Lead the external relations team: liaison with partner companies and institutions, and tracking of objectives.</span><span class="t-ca" lang="ca">Lidero l’equip de relacions externes: contacte amb empreses col·laboradores i institucions, i seguiment dels objectius.</span></li>
               <li data-i18n="exp1.l4"><span class="t-es">Dirijo la estrategia de comunicación corporativa de la entidad, incluidas las redes sociales de los eventos.</span><span class="t-en" lang="en">Direct the organization’s corporate communication strategy, including social media for the events.</span><span class="t-ca" lang="ca">Dirigeixo l’estratègia de comunicació corporativa de l’entitat, incloses les xarxes socials dels esdeveniments.</span></li>
@@ -1743,7 +1764,7 @@
           </li>
           <li class="tl-r">
             <h4 data-i18n="exp0.role"><span class="t-es">Organizador</span><span class="t-en" lang="en">Organizer</span><span class="t-ca" lang="ca">Organitzador</span></h4>
-            <div class="r-meta"><span class="r-period" data-i18n="exp0.rperiod"><span class="t-es">Octubre 2025 — Marzo 2026</span><span class="t-en" lang="en">October 2025 — March 2026</span><span class="t-ca" lang="ca">Octubre 2025 — Març 2026</span></span></div>
+            <div class="r-meta"><span class="r-period" data-i18n="exp0.rperiod"><span class="t-es">Octubre 2025 - Marzo 2026</span><span class="t-en" lang="en">October 2025 - March 2026</span><span class="t-ca" lang="ca">Octubre 2025 - Març 2026</span></span></div>
             <ul>
               <li data-i18n="exp1.l1"><span class="t-es">Organicé el Fòrum Telecos UPC y el Startup Day 2026 en la ETSETB, eventos que conectan el talento universitario con el mundo profesional, dirigiendo un equipo de veinte personas.</span><span class="t-en" lang="en">Organized the Fòrum Telecos UPC and Startup Day 2026 at ETSETB, events that connect university talent with the professional world, leading a team of twenty people.</span><span class="t-ca" lang="ca">Vaig organitzar el Fòrum Telecos UPC i l’Startup Day 2026 a l’ETSETB, esdeveniments que connecten el talent universitari amb el món professional, al capdavant d’un equip de vint persones.</span></li>
               <li data-i18n="exp1.l2"><span class="t-es">Más de 500 alumnos reunidos en el Fòrum Telecos UPC y visibilidad para nuevas empresas en el Startup Day.</span><span class="t-en" lang="en">Brought together more than 500 students at the Fòrum Telecos UPC and gave visibility to new companies at the Startup Day.</span><span class="t-ca" lang="ca">Més de 500 alumnes reunits al Fòrum Telecos UPC i visibilitat per a noves empreses a l’Startup Day.</span></li>
@@ -1754,7 +1775,7 @@
       <div class="tl-item reveal">
         <div class="tl-logo"><img src="data:image/webp;base64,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" alt="Real Madrid Official Store" width="36" height="36"></div>
         <span class="tl-hop" aria-hidden="true">hop 01</span>
-        <div class="tl-head"><h3 data-i18n="exp2.role"><span class="t-es">Asistente de ventas</span><span class="t-en" lang="en">Sales Assistant</span><span class="t-ca" lang="ca">Assistent de vendes</span></h3><span class="period" data-i18n="exp2.period"><span class="t-es">Junio–Septiembre 2023, 2024 y 2025</span><span class="t-en" lang="en">June–September 2023, 2024 and 2025</span><span class="t-ca" lang="ca">Juny–Setembre 2023, 2024 i 2025</span></span></div>
+        <div class="tl-head"><h3 data-i18n="exp2.role"><span class="t-es">Asistente de ventas</span><span class="t-en" lang="en">Sales Assistant</span><span class="t-ca" lang="ca">Assistent de vendes</span></h3><span class="period" data-i18n="exp2.period"><span class="t-es">Junio-Septiembre 2023, 2024 y 2025</span><span class="t-en" lang="en">June-September 2023, 2024 and 2025</span><span class="t-ca" lang="ca">Juny-Setembre 2023, 2024 i 2025</span></span></div>
         <div class="tl-role">Real Madrid Official Store</div>
         <ul>
           <li data-i18n="exp2.l1"><span class="t-es">Venta y asesoramiento al cliente, mayoritariamente en inglés, en las tiendas oficiales del Real Madrid en Barcelona.</span><span class="t-en" lang="en">Sales and customer advice, mostly in English, at Real Madrid’s official stores in Barcelona.</span><span class="t-ca" lang="ca">Venda i assessorament al client, majoritàriament en anglès, a les botigues oficials del Real Madrid a Barcelona.</span></li>
@@ -1763,7 +1784,7 @@
         </ul>
         <figure class="tl-quote">
           <blockquote data-i18n="exp2.quote"><p><span class="t-es">Daniel no se limita a cumplir con lo que se le asigna; busca mejorar procesos, aportar soluciones y generar un impacto positivo en el equipo y en la organización.</span><span class="t-en" lang="en">Daniel doesn't just do what he is assigned; he looks to improve processes, bring solutions and make a positive impact on the team and the organization.</span><span class="t-ca" lang="ca">En Daniel no es limita a complir amb el que se li assigna; busca millorar processos, aportar solucions i generar un impacte positiu en l’equip i en l’organització.</span></p></blockquote>
-          <figcaption><span class="q-name">Genys Bernabeu</span><span class="q-role">Area Manager · Real Madrid Official Store<span class="q-city">, Barcelona</span></span></figcaption>
+          <figcaption><span class="q-name">Genys Bernabeu</span><span class="q-role">Area Manager - Real Madrid Official Store<span class="q-city">, Barcelona</span></span></figcaption>
           <a class="q-link" href="recomendaciones/real-madrid-official-store/"><span class="t-es">Ver carta completa</span><span class="t-en" lang="en">Read the full letter</span><span class="t-ca" lang="ca">Veure la carta completa</span><i class="ic ic-arrow-right" aria-hidden="true"></i></a>
         </figure>
       </div>
@@ -1781,7 +1802,7 @@
           <img class="proj-bg" src="assets/proyecto-morfeo-v2.webp" loading="lazy" alt="MORFEO: tráfico real a cualquier escala; panel de Grafana con la latencia disparándose en el punto de rotura" decoding="async">
           <span class="proj-shade" aria-hidden="true"></span>
           <img class="proj-logo is-app" src="assets/morfeo-logo.svg" alt="Logo de MORFEO" width="80" height="80" loading="lazy" decoding="async">
-          <span class="date" data-i18n="p7.date"><span class="t-es">Septiembre 2026 — Diciembre 2026</span><span class="t-en" lang="en">September 2026 — December 2026</span><span class="t-ca" lang="ca">Setembre 2026 — Desembre 2026</span></span>
+          <span class="date" data-i18n="p7.date"><span class="t-es">Septiembre 2026 - Diciembre 2026</span><span class="t-en" lang="en">September 2026 - December 2026</span><span class="t-ca" lang="ca">Setembre 2026 - Desembre 2026</span></span>
           <h3 data-i18n="p7.title"><span class="t-es">MORFEO: pruebas de estrés con tráfico aprendido de usuarios reales (PAE UPC × ITnow)</span><span class="t-en" lang="en">MORFEO: stress testing with traffic learned from real users (PAE UPC × ITnow)</span><span class="t-ca" lang="ca">MORFEO: proves d’estrès amb trànsit après d’usuaris reals (PAE UPC × ITnow)</span></h3>
           <span class="proj-tags"><span>Java 21</span><span>Spring Boot</span><span>PostgreSQL</span><span>Python</span><span>JMeter</span><span>Docker</span><span>Kubernetes</span><span>Grafana</span></span>
           <span class="proj-toggle" aria-hidden="true"><i class="ic ic-plus"></i></span>
@@ -1798,7 +1819,7 @@
           <img class="proj-bg" src="assets/proyecto-fce-v2.webp" loading="lazy" alt="FCE Practice: accesos a teoría, práctica y flashcards y las tarjetas de las cuatro unidades" decoding="async">
           <span class="proj-shade" aria-hidden="true"></span>
           <img class="proj-logo is-app" src="assets/fce-logo.svg" alt="Logo de FCE Practice" width="80" height="80" loading="lazy" decoding="async">
-          <span class="date" data-i18n="p8.date"><span class="t-es">Noviembre 2026 — Diciembre 2026</span><span class="t-en" lang="en">November 2026 — December 2026</span><span class="t-ca" lang="ca">Novembre 2026 — Desembre 2026</span></span>
+          <span class="date" data-i18n="p8.date"><span class="t-es">Noviembre 2026 - Diciembre 2026</span><span class="t-en" lang="en">November 2026 - December 2026</span><span class="t-ca" lang="ca">Novembre 2026 - Desembre 2026</span></span>
           <h3 data-i18n="p8.title"><span class="t-es">FCE Practice: web para preparar el inglés del First</span><span class="t-en" lang="en">FCE Practice: a website to prepare for the English First exam</span><span class="t-ca" lang="ca">FCE Practice: web per preparar l’anglès del First</span></h3>
           <span class="proj-tags"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>PWA</span><span>Service Worker</span><span>Node.js test</span></span>
           <span class="proj-toggle" aria-hidden="true"><i class="ic ic-plus"></i></span>
@@ -1818,7 +1839,7 @@
           <img class="proj-logo is-app" src="assets/kreix-logo.webp" alt="Logo de Kreix" width="80" height="80" loading="lazy" decoding="async">
           <span class="date" data-i18n="p6.date"><span class="t-es">Octubre 2026</span><span class="t-en" lang="en">October 2026</span><span class="t-ca" lang="ca">Octubre 2026</span></span>
           <h3 data-i18n="p6.title"><span class="t-es">Kreix: finanzas personales offline y cifradas para Windows y móvil</span><span class="t-en" lang="en">Kreix: offline, encrypted personal finance for Windows and mobile</span><span class="t-ca" lang="ca">Kreix: finances personals offline i xifrades per a Windows i mòbil</span></h3>
-          <span class="proj-tags"><span>Python</span><span>PySide6</span><span>SQLAlchemy</span><span>Pyodide · PWA</span><span>AES · PBKDF2</span><span>Pytest</span><span>PyInstaller</span></span>
+          <span class="proj-tags"><span>Python</span><span>PySide6</span><span>SQLAlchemy</span><span>Pyodide - PWA</span><span>AES - PBKDF2</span><span>Pytest</span><span>PyInstaller</span></span>
           <span class="proj-toggle" aria-hidden="true"><i class="ic ic-plus"></i></span>
         </summary>
         <ul>
@@ -1835,7 +1856,7 @@
         <summary>
           <img class="proj-bg" src="assets/proyecto-web-v2.webp" loading="lazy" alt="Daniel Suárez Angosto: vista previa de la web del CV" decoding="async">
           <span class="proj-shade" aria-hidden="true"></span>
-          <span class="date" data-i18n="p5.date"><span class="t-es">Septiembre 2026 — Octubre 2026</span><span class="t-en" lang="en">September 2026 — October 2026</span><span class="t-ca" lang="ca">Setembre 2026 — Octubre 2026</span></span>
+          <span class="date" data-i18n="p5.date"><span class="t-es">Septiembre 2026 - Octubre 2026</span><span class="t-en" lang="en">September 2026 - October 2026</span><span class="t-ca" lang="ca">Setembre 2026 - Octubre 2026</span></span>
           <h3 data-i18n="p5.title"><span class="t-es">Web CV personal: rápida, accesible y trilingüe</span><span class="t-en" lang="en">Personal CV website: fast, accessible and trilingual</span><span class="t-ca" lang="ca">Web CV personal: ràpida, accessible i trilingüe</span></h3>
           <span class="proj-tags"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Python</span><span>Playwright</span><span>GitHub Actions</span></span>
           <span class="proj-toggle" aria-hidden="true"><i class="ic ic-plus"></i></span>
@@ -1868,7 +1889,7 @@
           <img class="proj-bg" src="assets/proyecto-lora.webp" loading="lazy" alt="VitalLink: monitorización remota de salud con LoRaWAN" decoding="async">
           <span class="proj-shade" aria-hidden="true"></span>
           <img class="proj-logo" src="assets/vitallink-logo.webp" alt="Logo de VitalLink" width="80" height="80" loading="lazy" decoding="async">
-          <span class="date" data-i18n="p2.date"><span class="t-es">Septiembre 2025 — Diciembre 2025</span><span class="t-en" lang="en">September 2025 — December 2025</span><span class="t-ca" lang="ca">Setembre 2025 — Desembre 2025</span></span>
+          <span class="date" data-i18n="p2.date"><span class="t-es">Septiembre 2025 - Diciembre 2025</span><span class="t-en" lang="en">September 2025 - December 2025</span><span class="t-ca" lang="ca">Setembre 2025 - Desembre 2025</span></span>
           <h3 data-i18n="p2.title"><span class="t-es">VitalLink: monitorización remota de salud con LoRaWAN</span><span class="t-en" lang="en">VitalLink: remote health monitoring over LoRaWAN</span><span class="t-ca" lang="ca">VitalLink: monitoratge remot de salut amb LoRaWAN</span></h3>
           <span class="proj-tags"><span>Python</span><span>Raspberry Pi</span><span>LoRaWAN</span><span>TTN</span><span>Node-RED</span><span>PostgreSQL</span><span>Next.js</span></span>
           <span class="proj-toggle" aria-hidden="true"><i class="ic ic-plus"></i></span>
@@ -1884,7 +1905,7 @@
         <summary>
           <img class="proj-bg" src="assets/proyecto-ultrasonidos.webp" loading="lazy" alt="Sistema de medición de distancia por ultrasonidos" decoding="async">
           <span class="proj-shade" aria-hidden="true"></span>
-          <span class="date" data-i18n="p3.date"><span class="t-es">Enero 2025 — Junio 2025</span><span class="t-en" lang="en">January 2025 — June 2025</span><span class="t-ca" lang="ca">Gener 2025 — Juny 2025</span></span>
+          <span class="date" data-i18n="p3.date"><span class="t-es">Enero 2025 - Junio 2025</span><span class="t-en" lang="en">January 2025 - June 2025</span><span class="t-ca" lang="ca">Gener 2025 - Juny 2025</span></span>
           <h3 data-i18n="p3.title"><span class="t-es">Sistema de medición de distancia por ultrasonidos</span><span class="t-en" lang="en">Ultrasonic distance measurement system</span><span class="t-ca" lang="ca">Sistema de mesura de distància per ultrasons</span></h3>
           <span class="proj-tags"><span><span class="t-es">Electrónica analógica</span><span class="t-en" lang="en">Analog electronics</span><span class="t-ca" lang="ca">Electrònica analògica</span></span><span>555</span><span>TL082</span><span><span class="t-es">Filtros activos</span><span class="t-en" lang="en">Active filters</span><span class="t-ca" lang="ca">Filtres actius</span></span><span>ToF</span></span>
           <span class="proj-toggle" aria-hidden="true"><i class="ic ic-plus"></i></span>
@@ -1899,7 +1920,7 @@
         <summary>
           <img class="proj-bg" src="assets/proyecto-rouv.webp" loading="lazy" alt="ROUV: Remotely Operated Underwater Vehicle" decoding="async">
           <span class="proj-shade" aria-hidden="true"></span>
-          <span class="date" data-i18n="p4.date"><span class="t-es">Septiembre 2024 — Diciembre 2024</span><span class="t-en" lang="en">September 2024 — December 2024</span><span class="t-ca" lang="ca">Setembre 2024 — Desembre 2024</span></span>
+          <span class="date" data-i18n="p4.date"><span class="t-es">Septiembre 2024 - Diciembre 2024</span><span class="t-en" lang="en">September 2024 - December 2024</span><span class="t-ca" lang="ca">Setembre 2024 - Desembre 2024</span></span>
           <h3>ROUV: Remotely Operated Underwater Vehicle</h3>
           <span class="proj-tags"><span><span class="t-es">Sensores</span><span class="t-en" lang="en">Sensors</span><span class="t-ca" lang="ca">Sensors</span></span><span><span class="t-es">Telemetría</span><span class="t-en" lang="en">Telemetry</span><span class="t-ca" lang="ca">Telemetria</span></span><span><span class="t-es">Control de motores</span><span class="t-en" lang="en">Motor control</span><span class="t-ca" lang="ca">Control de motors</span></span><span><span class="t-es">Diseño de chasis</span><span class="t-en" lang="en">Chassis design</span><span class="t-ca" lang="ca">Disseny de xassís</span></span></span>
           <span class="proj-toggle" aria-hidden="true"><i class="ic ic-plus"></i></span>
@@ -1930,7 +1951,7 @@
           <li>TCP/IP</li>
           <li>Routing &amp; Switching</li>
           <li>VLAN</li>
-          <li>DHCP · DNS · NAT</li>
+          <li>DHCP - DNS - NAT</li>
           <li>Wireshark</li>
           <li>Cisco Packet Tracer</li>
           <li>MQTT</li>
@@ -2448,6 +2469,44 @@
     requestAnimationFrame(measure);
   })();
 
+  // Flechas de "desliza": solo mientras se esta arriba del todo
+  (function () {
+    const cue = document.querySelector('.scroll-cue');
+    if (!cue) return;
+    const upd = () => cue.classList.toggle('gone', window.scrollY > 40);
+    window.addEventListener('scroll', upd, { passive: true });
+    upd();
+  })();
+
+  // Av Pag / Re Pag en ordenador: apartado siguiente o anterior; si el actual no cabe, primero se recorre por dentro.
+  // La rueda y las flechas del teclado desplazan como siempre.
+  (function () {
+    const secs = [...document.querySelectorAll('main > section[id]')];
+    const desk = window.matchMedia('(min-width:901px) and (hover:hover) and (pointer:fine)');
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+    // Posicion real (offsetTop no cuenta la animacion de entrada); 16 px de aire: el relleno del apartado salva la barra
+    const top = sec => {
+      let y = 0;
+      for (let el = sec; el; el = el.offsetParent) y += el.offsetTop;
+      return Math.max(0, y - 16);
+    };
+    const go = y => window.scrollTo({ top: y, behavior: calm.matches ? 'auto' : 'smooth' });
+    window.addEventListener('keydown', e => {
+      if ((e.key !== 'PageDown' && e.key !== 'PageUp') || !desk.matches) return;
+      if (e.ctrlKey || e.altKey || e.metaKey || e.shiftKey || document.documentElement.classList.contains('term-lock')) return;
+      if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+      e.preventDefault();
+      const y = window.scrollY, step = window.innerHeight * .85, tops = secs.map(top);
+      if (e.key === 'PageDown') {
+        const next = tops.find(t => t > y + 4);
+        go(next !== undefined && next - y <= window.innerHeight + 4 ? next : y + step);
+      } else {
+        const prev = tops.filter(t => t < y - 4).pop();
+        go(prev !== undefined && y - prev <= window.innerHeight + 4 ? prev : y - step);
+      }
+    });
+  })();
+
   // Volver arriba: visible cuando el hero sale de la pantalla
   (function () {
     const btn = document.getElementById('toTop');
@@ -2590,7 +2649,7 @@
                ['certs', 'certificados'], ['contact', 'cómo contactarme'], ['email', 'copia mi correo'], ['cv', 'descarga el CV en PDF'],
                ['ping', 'comprueba que sigo en línea'], ['hire', 'ya sabes qué hace ;)'], ['lang es|en|ca', 'cambia el idioma'],
                ['clear', 'limpia la pantalla'], ['exit', 'cierra la terminal']],
-        helpHead: 'Comandos disponibles:', helpFoot: '↑ ↓ para el historial · Tab para autocompletar · Esc para salir', helpFootTouch: 'Toca un comando de abajo para ejecutarlo.',
+        helpHead: 'Comandos disponibles:', helpFoot: '↑ ↓ para el historial - Tab para autocompletar - Esc para salir', helpFootTouch: 'Toca un comando de abajo para ejecutarlo.',
         copied: 'Correo copiado al portapapeles.', copyFail: 'No he podido copiarlo; aquí lo tienes:',
         cv: 'Descargando el CV en PDF…', opening: 'Abriendo',
         langOk: 'Idioma cambiado a castellano.', langUse: 'Uso: lang es | lang en | lang ca', from: 'desde',
@@ -2611,7 +2670,7 @@
                ['certs', 'certificates'], ['contact', 'how to reach me'], ['email', 'copy my email'], ['cv', 'download the CV as PDF'],
                ['ping', 'check I’m still online'], ['hire', 'you know what it does ;)'], ['lang es|en|ca', 'switch language'],
                ['clear', 'clear the screen'], ['exit', 'close the terminal']],
-        helpHead: 'Available commands:', helpFoot: '↑ ↓ for history · Tab to autocomplete · Esc to quit', helpFootTouch: 'Tap a command below to run it.',
+        helpHead: 'Available commands:', helpFoot: '↑ ↓ for history - Tab to autocomplete - Esc to quit', helpFootTouch: 'Tap a command below to run it.',
         copied: 'Email copied to clipboard.', copyFail: 'Couldn’t copy it; here it is:',
         cv: 'Downloading the CV as PDF…', opening: 'Opening',
         langOk: 'Language switched to English.', langUse: 'Usage: lang es | lang en | lang ca', from: 'from',
@@ -2632,7 +2691,7 @@
                ['certs', 'certificats'], ['contact', 'com contactar-me'], ['email', 'copia el meu correu'], ['cv', 'descarrega el CV en PDF'],
                ['ping', 'comprova que segueixo en línia'], ['hire', 'ja saps què fa ;)'], ['lang es|en|ca', 'canvia l’idioma'],
                ['clear', 'neteja la pantalla'], ['exit', 'tanca el terminal']],
-        helpHead: 'Ordres disponibles:', helpFoot: '↑ ↓ per a l’historial · Tab per autocompletar · Esc per sortir', helpFootTouch: 'Toca una ordre de sota per executar-la.',
+        helpHead: 'Ordres disponibles:', helpFoot: '↑ ↓ per a l’historial - Tab per autocompletar - Esc per sortir', helpFootTouch: 'Toca una ordre de sota per executar-la.',
         copied: 'Correu copiat al porta-retalls.', copyFail: 'No l’he pogut copiar; aquí el tens:',
         cv: 'Descarregant el CV en PDF…', opening: 'Obrint',
         langOk: 'Idioma canviat a català.', langUse: 'Ús: lang es | lang en | lang ca', from: 'des de',
@@ -2738,14 +2797,14 @@
       },
       whoami() {
         line({ h: txt(document.querySelector('.hero h1')) });
-        txt(document.querySelector('.typing .sr')).split('·').forEach(r => line('  › ' + r.trim()));
+        txt(document.querySelector('.typing .sr')).split(' - ').forEach(r => line('  › ' + r.trim()));
         line([{ k: t().where }, ' ' + txt(document.querySelector('.hero .loc'))]);
       },
       about() { $$('.about-text p').forEach((p, i) => { if (i) blank(); line(txt(p)); }); },
       education() {
         $$('.edu-card').forEach(c => {
           line({ h: txt(c.querySelector('h3')) });
-          line(txt(c.querySelector('.school')) + ' · ' + txt(c.querySelector('.mention')));
+          line(txt(c.querySelector('.school')) + ' - ' + txt(c.querySelector('.mention')));
           line(lower(txt(c.querySelector('.period'))), 't-dim');
         });
       },
@@ -2754,19 +2813,19 @@
           if (i) blank();
           const roles = $$('.tl-r', c);
           if (!roles.length) {
-            line([{ h: txt(c.querySelector('.tl-head h3')) }, ' · ' + txt(c.querySelector('.tl-role'))]);
+            line([{ h: txt(c.querySelector('.tl-head h3')) }, ' - ' + txt(c.querySelector('.tl-role'))]);
             line(lower(txt(c.querySelector('.tl-head .period'))), 't-dim');
             $$('li', c).forEach(li => line('  - ' + txt(li)));
             return;
           }
           // Varios puestos en la misma entidad: la entidad y debajo cada puesto, del más reciente al más antiguo
-          line([{ h: txt(c.querySelector('.tl-head h3')) }, ' · ' + txt(c.querySelector('.tl-loc'))]);
+          line([{ h: txt(c.querySelector('.tl-head h3')) }, ' - ' + txt(c.querySelector('.tl-loc'))]);
           line(lower(txt(c.querySelector('.tl-head .period'))), 't-dim');
           roles.forEach(r => {
             line(['  ', { h: txt(r.querySelector('h4')) }]);
             line('    ' + lower(txt(r.querySelector('.r-meta'))), 't-dim');
             $$('ul:not(.r-skills) li', r).forEach(li => line('    - ' + txt(li)));
-            if ($$('.r-skills', r).length) line('    ' + $$('.r-skills li', r).map(txt).join(' · '), 't-dim');
+            if ($$('.r-skills', r).length) line('    ' + $$('.r-skills li', r).map(txt).join(' - '), 't-dim');
           });
         });
       },
@@ -2778,7 +2837,7 @@
           const ms = (0.4 + i * 0.7 + Math.random() * 0.3).toFixed(2);
           const multi = c.querySelector('.tl-r h4');
           // Entidad con varios puestos: se muestra el puesto actual y la entidad
-          line([' ' + (i + 1) + '  ', { h: txt(multi || c.querySelector('.tl-head h3')) }, ' · ' + txt(multi ? c.querySelector('.tl-head h3') : c.querySelector('.tl-role')) + '  ', lower(txt(c.querySelector('.tl-head .period'))) + '  ' + ms + ' ms']);
+          line([' ' + (i + 1) + '  ', { h: txt(multi || c.querySelector('.tl-head h3')) }, ' - ' + txt(multi ? c.querySelector('.tl-head h3') : c.querySelector('.tl-role')) + '  ', lower(txt(c.querySelector('.tl-head .period'))) + '  ' + ms + ' ms']);
         });
         line(' ' + (items.length + 1) + '  * * *  ' + t().trNext, 't-ok');
       },
@@ -2786,7 +2845,7 @@
         $$('.proj-card:not(.is-clone)').forEach((c, i) => {
           if (i) blank();
           line({ h: txt(c.querySelector('h3')) });
-          line(lower(txt(c.querySelector('.date'))) + ' · ' + $$('.proj-tags > span', c).map(txt).join(', '), 't-dim');
+          line(lower(txt(c.querySelector('.date'))) + ' - ' + $$('.proj-tags > span', c).map(txt).join(', '), 't-dim');
           const a = c.querySelector('.proj-link');
           if (a) line([{ href: a.href, text: a.href.replace('https://', '') }]);
         });
@@ -2794,11 +2853,11 @@
       skills() {
         $$('.skill-group').forEach(g => {
           line([{ k: lower(txt(g.querySelector('h3'))) }]);
-          line('  ' + $$('.ls li', g).map(txt).join(' · '));
+          line('  ' + $$('.ls li', g).map(txt).join(' - '));
         });
       },
       certs() {
-        $$('.cert-item').forEach(c => line([{ href: c.href, text: txt(c.querySelector('.name')) }, ' · ' + txt(c.closest('.cert-group').querySelector('.cert-issuer')) + ' · ' + lower(txt(c.querySelector('.date')))]));
+        $$('.cert-item').forEach(c => line([{ href: c.href, text: txt(c.querySelector('.name')) }, ' - ' + txt(c.closest('.cert-group').querySelector('.cert-issuer')) + ' - ' + lower(txt(c.querySelector('.date')))]));
       },
       contact() {
         line([{ k: 'email' }, { href: 'mailto:' + EMAIL, text: EMAIL }]);
