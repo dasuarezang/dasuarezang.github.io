@@ -1618,6 +1618,29 @@
   .fixw > span{display:block !important;grid-area:1 / 1;visibility:hidden;white-space:nowrap;}
   body:has(#lang-es:checked) .fixw > .t-es,body:has(#lang-en:checked) .fixw > .t-en,body:has(#lang-ca:checked) .fixw > .t-ca,
   #lang-es:checked ~ * .fixw > .t-es,#lang-en:checked ~ * .fixw > .t-en,#lang-ca:checked ~ * .fixw > .t-ca{visibility:inherit;}
+  /* Movil y PC estrecho en vertical */
+  @media screen and (max-width:900px) and (orientation:portrait), screen and (max-width:600px){
+    /* La descripcion reserva el alto del idioma mas largo: asi la foto no cambia de tamano al cambiar de idioma */
+    .hero .role{display:grid;}
+    .hero .role > span{display:block !important;grid-area:1 / 1;visibility:hidden;}
+    body:has(#lang-es:checked) .hero .role > .t-es,body:has(#lang-en:checked) .hero .role > .t-en,
+    body:has(#lang-ca:checked) .hero .role > .t-ca{visibility:visible;}
+  }
+  /* Menu desplegable: boton mas discreto y el mismo fondo animado de la portada */
+  .menu-silk{display:none;}
+  @media screen and (max-width:1000px){
+    .nav-toggle,.nav-toggle:hover{background:none;}
+    .nav-toggle::before{content:"";position:absolute;inset:7px;border-radius:4px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);}
+    .nav-toggle:hover::before{background:rgba(255,255,255,.08);}
+    nav.links a .fixw{justify-items:start;}
+    .burger{width:14px;height:8px;}
+    #nav-state:checked ~ .nav-inner .burger span:first-child,.burger.is-x span:first-child{transform:translateY(3.25px) rotate(45deg);}
+    #nav-state:checked ~ .nav-inner .burger span:last-child,.burger.is-x span:last-child{transform:translateY(-3.25px) rotate(-45deg);}
+    .menu-silk{display:block;position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:0;}
+    .menu-silk.on{opacity:1;}
+    .menu-veil{position:fixed;inset:0;z-index:-1;pointer-events:none;display:none;background:linear-gradient(180deg,rgba(5,7,12,.72) 0,rgba(5,7,12,.6) 55%,rgba(5,7,12,.3) 100%);}
+    .menu-silk.on + .menu-veil{display:block;}
+  }
 </style>
 </head>
 <body>
@@ -1632,6 +1655,7 @@
   <div class="nav-inner">
     <a href="#top" class="brand"><span class="logo-term" aria-hidden="true">&gt;_ DSA</span><span class="brand-name">Daniel <span>Suárez Angosto</span></span></a>
     <nav class="links" id="navLinks">
+      <canvas class="menu-silk" aria-hidden="true"></canvas><span class="menu-veil" aria-hidden="true"></span>
       <a href="#sobre-mi" data-i18n="nav.about"><span class="fixw"><span class="t-es">Sobre mí</span><span class="t-en" lang="en">About me</span><span class="t-ca" lang="ca">Sobre mi</span></span></a>
       <a href="#educacion" data-i18n="nav.edu"><span class="fixw"><span class="t-es">Educación</span><span class="t-en" lang="en">Education</span><span class="t-ca" lang="ca">Formació</span></span></a>
       <a href="#experiencia" data-i18n="nav.exp"><span class="fixw"><span class="t-es">Experiencia</span><span class="t-en" lang="en">Experience</span><span class="t-ca" lang="ca">Experiència</span></span></a>
@@ -2788,6 +2812,23 @@ void main() {
       gl.uniform4f(uSpace, 0.39, -0.56, 0.0, 0.0);
       gl.uniform4f(uCursor, 0.0, 1.0, 0.19, 0.12);   // presencia 0: el raton no mueve el fondo
       gl.drawArrays(gl.TRIANGLES, 0, 3);
+      if (menuOpen()) copy();
+    }
+    // El menu del movil repite el fondo de la portada: se copia cada imagen (recortada para llenar la pantalla)
+    const menu = document.querySelector('.menu-silk');
+    const ctx = menu && menu.getContext('2d');
+    const navState = document.getElementById('nav-state');
+    const narrow = window.matchMedia('(max-width: 1000px)');
+    const menuOpen = () => !!ctx && narrow.matches && navState.checked;
+    function copy() {
+      const w = menu.clientWidth, h = menu.clientHeight;
+      if (!w || !h) return;
+      const k = cv.width / hero.clientWidth || 1;
+      const mw = Math.round(w * k), mh = Math.round(h * k);
+      if (menu.width !== mw || menu.height !== mh) { menu.width = mw; menu.height = mh; }
+      const z = Math.max(mw / cv.width, mh / cv.height), sw = mw / z, sh2 = mh / z;
+      ctx.drawImage(cv, (cv.width - sw) / 2, (cv.height - sh2) / 2, sw, sh2, 0, 0, mw, mh);
+      menu.classList.add('on');
     }
     function frame(now) {
       raf = requestAnimationFrame(frame);
@@ -2797,7 +2838,7 @@ void main() {
       draw();
     }
     function sync() {
-      const run = visible && !document.hidden && !calm.matches && !lost;
+      const run = (visible || menuOpen()) && !document.hidden && !calm.matches && !lost;
       if (run && !raf) raf = requestAnimationFrame(frame);
       else if (!run && raf) { cancelAnimationFrame(raf); raf = 0; }
     }
@@ -2808,8 +2849,11 @@ void main() {
       cv.width = w; cv.height = h; gl.viewport(0, 0, w, h);
       draw();
     }
-    cv.addEventListener('webglcontextlost', () => { lost = true; hero.classList.remove('silk'); sync(); });
+    cv.addEventListener('webglcontextlost', () => { lost = true; hero.classList.remove('silk'); if (menu) menu.classList.remove('on'); sync(); });
     document.addEventListener('visibilitychange', sync);
+    // El menu se abre y se cierra desde varios sitios (casilla, toque fuera, Escape): se mira al acabar cada evento
+    const menuCheck = () => setTimeout(() => { if (menuOpen() && !lost) draw(); sync(); }, 0);
+    ['change', 'click', 'keydown'].forEach(t => document.addEventListener(t, menuCheck));
     if (calm.addEventListener) calm.addEventListener('change', sync);
     if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { visible = e.isIntersecting; sync(); }).observe(hero);
     if ('ResizeObserver' in window) new ResizeObserver(size).observe(hero); else window.addEventListener('resize', size);
