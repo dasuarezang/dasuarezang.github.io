@@ -1582,13 +1582,11 @@
   .scroll-cue{display:none;}
   @media screen{
     .scroll-cue{
-      position:absolute;z-index:2;left:50%;bottom:6px;transform:translateX(-50%);
+      position:absolute;z-index:2;pointer-events:none;user-select:none;left:50%;bottom:6px;transform:translateX(-50%);
       display:flex;flex-direction:column;align-items:center;gap:2px;min-width:64px;padding:4px 10px;border-radius:6px;
       font:500 .66rem/1.4 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.8);
-      text-shadow:0 1px 6px #05070c;transition:opacity .4s,visibility .4s,color .3s;
+      text-shadow:0 1px 6px #05070c;transition:opacity .4s,visibility .4s;
     }
-    .scroll-cue:hover{color:#fff;}
-    .scroll-cue:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
     .scroll-cue.gone{opacity:0;visibility:hidden;}
     .scroll-cue i{
       width:10px;height:10px;margin-top:-3px;border:solid var(--accent);border-width:0 2px 2px 0;rotate:45deg;
@@ -1712,7 +1710,7 @@
     </div>
   </div>
   <img src="assets/foto-v2.webp" fetchpriority="high" alt="Daniel Suárez Angosto" class="profile-img" width="500" height="500">
-  <a class="scroll-cue" href="#sobre-mi"><span class="t-es">desliza</span><span class="t-en" lang="en">scroll</span><span class="t-ca" lang="ca">llisca</span><i aria-hidden="true"></i><i aria-hidden="true"></i></a>
+  <div class="scroll-cue" aria-hidden="true"><span class="t-es">desliza</span><span class="t-en" lang="en">scroll</span><span class="t-ca" lang="ca">llisca</span><i></i><i></i></div>
 </section>
 
 <section id="sobre-mi" class="reveal">
