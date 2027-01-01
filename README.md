@@ -53,7 +53,7 @@ Ver online: https://dasuarezang.github.io/
 | `404.html` | Página de error con un traceroute que se pierde en el tercer salto |
 | `sitemap.xml` | Solo la página principal; la carta, la redirección y la 404 llevan `noindex` |
 | `cv-daniel-suarez-es.pdf`, `-en.pdf`, `-ca.pdf` | PDF del CV en cada idioma, generados con `scripts/build_pdfs.py` |
-| `og-image.jpg` | Imagen de vista previa al compartir el enlace (1200 × 630) |
+| `og-image-v2.jpg` | Imagen de vista previa al compartir el enlace (1200 × 630) |
 | `favicon.ico`, `icon.svg`, `icon-*.png` | Icono del sitio como archivos reales (Google no lee los iconos incrustados en el HTML) |
 | `robots.txt` | Permite el rastreo y apunta al sitemap |
 | `scripts/` | `build_pdfs.py` genera los PDF y `check.py` comprueba la web antes de subir cambios |
